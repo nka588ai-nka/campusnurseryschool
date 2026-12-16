@@ -2,39 +2,33 @@
 
 /*
  * =============================================================================
- * CAMPUS NURSERY SCHOOL — EXACT ORIGINAL WEBSITE COLOR SYSTEM
- * Mapped directly from 29_merged.pdf (index_in.php & subpages)
- * =============================================================================
- * Primary Brand Green  : #1d532f  (RGB 29, 83, 47 — borders, headings, brand frame)
- * Deep Brand Green     : #153e23  (Hover/focus depth derived from #1d532f)
- * Secondary Accent     : #c0504d  (RGB 192, 80, 77 — warm terracotta crimson from PDF)
- * Deep Maroon Accent   : #622423  (RGB 98, 36, 35 — secondary emphasis from PDF)
- * Soft Rose Surface    : #f2dbdb  (RGB 242, 219, 219 — soft notice/highlight tint from PDF)
- * University Link Blue : #1b4aa4  (RGB 27, 74, 164 — UOR academic header/link blue)
- * Academic Plum        : #660066  (RGB 102, 0, 102 — visited link accent from PDF)
- * Dominant Canvas      : #fcfcfc  (RGB 252, 252, 252) & #ffffff (Pure white)
- * Structural Surface   : #f4f7f5  (<5% saturation forest-tinted card surface)
- * Primary Ink Text     : #000000 / #141915 (High-contrast charcoal ink)
- * Secondary Body Text  : #202020 / #4a524c (Neutral dark slate)
- * Muted Caption Text   : #5e5e5e / #808080 (WCAG AA compliant captions)
+ * CAMPUS NURSERY SCHOOL — DYNAMIC KIDS SCHOOL COLOR THEME SYSTEM
+ * Primary default matches attached screenshot (Royal Plum + Sunny Yellow +
+ * Festive Berry + Forest Green) and automatically cycles joyful child-friendly
+ * themes every 60 seconds via ThemeContext.
  * =============================================================================
  */
 
 :root {
-  --cns-primary: #1d532f;
-  --cns-primary-dark: #153e23;
-  --cns-primary-tint: #f4f7f5;
-  --cns-primary-border: rgba(29, 83, 47, 0.22);
+  --cns-primary: #660066;
+  --cns-primary-dark: #4a004a;
+  --cns-nav-bg: #f5d800;
+  --cns-nav-ink: #141915;
+  --cns-nav-active-bg: #f5e6f8;
+  --cns-frame: #c40046;
 
-  --cns-accent: #c0504d;
-  --cns-accent-deep: #622423;
-  --cns-accent-soft: #f2dbdb;
+  --cns-accent: #c40046;
+  --cns-accent-deep: #7a002b;
+  --cns-accent-soft: #fdf2f8;
 
+  --cns-green: #1d532f;
   --cns-uor-blue: #1b4aa4;
-  --cns-plum: #660066;
 
   --cns-bg: #fcfcfc;
   --cns-surface: #ffffff;
+  --cns-surface-tint: #faf5fa;
+  --cns-border: rgba(102, 0, 102, 0.22);
+
   --cns-ink: #141915;
   --cns-ink-secondary: #363d38;
   --cns-ink-muted: #5e5e5e;
@@ -55,6 +49,10 @@
   .font-mono-tabular {
     font-family: "JetBrains Mono", monospace;
     font-variant-numeric: tabular-nums;
+  }
+
+  .cns-theme-transition {
+    transition: background-color 600ms ease, border-color 600ms ease, color 400ms ease;
   }
 
   @media (prefers-reduced-motion: reduce) {

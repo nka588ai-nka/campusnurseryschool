@@ -1,23 +1,28 @@
 import React, { useState } from 'react';
-import { FileCheck2, GraduationCap, ShieldAlert, Users } from 'lucide-react';
+import { ArrowLeft, FileCheck2, ShieldAlert } from 'lucide-react';
+import { useSchoolApp } from '../context/ThemeContext';
+import { useMediaConfig } from '../config/mediaConfig';
 import {
   ADMISSION_AND_REFUND_POLICY,
   CLASS_PROGRAMS,
   FACULTY_AND_STAFF,
   GOVERNING_COUNCIL,
 } from '../data/schoolData';
+import { AboutSubNav } from './MessagesAndHeritage';
+import { SafeImage } from './SafeImage';
 
 /**
- * Community Directory (staff.php & management.php) + Admissions Hub (policies.php & /cns/ portal)
+ * Dedicated Page Renderer for:
+ * - about-staff (staff.php)
+ * - about-management (management.php)
+ * - admission (policies.php, Eligibility Checker, Refund Schedule & /cns/ Portal)
  */
 export const CommunityAndAdmissions: React.FC = () => {
-  const [directoryTab, setDirectoryTab] = useState<'staff' | 'council'>('staff');
+  const { currentPage, navigateTo } = useSchoolApp();
+  const media = useMediaConfig();
   const [admissionTab, setAdmissionTab] = useState<'policy' | 'refund' | 'portal'>('policy');
 
-  // Interactive Age Eligibility Checker (based on 31st March, 2027 & April 1 NEP 2020 rules)
   const [dobInput, setDobInput] = useState<string>('2023-08-15');
-
-  // /cns/ Portal Preview interactive states (client-side template demo)
   const [portalMode, setPortalMode] = useState<'signup' | 'signin' | 'forgot'>('signup');
   const [portalFeedback, setPortalFeedback] = useState<string | null>(null);
   const [signupForm, setSignupForm] = useState({
@@ -35,7 +40,6 @@ export const CommunityAndAdmissions: React.FC = () => {
     if (!dobStr) return null;
     const dob = new Date(dobStr);
     if (Number.isNaN(dob.getTime())) return null;
-    // Reference cutoff from /cns/ Application Form Session 2027-28: 31st March, 2027
     const cutoff = new Date('2027-03-31');
     let years = cutoff.getFullYear() - dob.getFullYear();
     let months = cutoff.getMonth() - dob.getMonth();
@@ -103,227 +107,226 @@ export const CommunityAndAdmissions: React.FC = () => {
     );
   };
 
-  return (
-    <>
-      {/* SECTION 1: FACULTY / STAFF (staff.php) & GOVERNING COUNCIL (management.php) */}
-      <section id="community" className="py-16 lg:py-20 bg-[#f4f7f5] border-b border-[#1d532f]/15">
+  if (currentPage === 'about-staff') {
+    return (
+      <section className="py-8 sm:py-12 cns-theme-transition bg-[var(--cns-surface-tint)]/45 min-h-[70vh]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
-            <div>
-              <p className="text-xs font-semibold text-[#1d532f]">
-                Educators &amp; Society Leadership · staff.php · management.php
-              </p>
-              <h2
-                className="font-display text-3xl sm:text-4xl font-bold text-[#141915] mt-1.5"
-                style={{ textWrap: 'balance' }}
-              >
-                Qualified Faculty &amp; Governing Council (2021–2024)
-              </h2>
-            </div>
+          <AboutSubNav
+            title={`Faculty & Staff (${FACULTY_AND_STAFF.length})`}
+            subtitle="staff.php"
+          />
 
-            <div
-              role="tablist"
-              aria-label="Switch between Faculty/Staff and Governing Council"
-              className="inline-flex items-center gap-1 p-1 bg-[#ffffff] border border-[#1d532f]/15 rounded-lg self-start"
-            >
-              <button
-                type="button"
-                role="tab"
-                aria-selected={directoryTab === 'staff'}
-                onClick={() => setDirectoryTab('staff')}
-                className={`px-4 py-2 text-xs sm:text-sm font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-2 ${
-                  directoryTab === 'staff'
-                    ? 'bg-[#1d532f] text-white'
-                    : 'text-[#363d38] hover:text-[#1d532f]'
-                }`}
-              >
-                <GraduationCap className="w-4 h-4" />
-                Faculty &amp; Staff ({FACULTY_AND_STAFF.length})
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={directoryTab === 'council'}
-                onClick={() => setDirectoryTab('council')}
-                className={`px-4 py-2 text-xs sm:text-sm font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-2 ${
-                  directoryTab === 'council'
-                    ? 'bg-[#1d532f] text-white'
-                    : 'text-[#363d38] hover:text-[#1d532f]'
-                }`}
-              >
-                <Users className="w-4 h-4" />
-                Governing Council
-              </button>
-            </div>
-          </div>
-
-          {directoryTab === 'staff' ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {FACULTY_AND_STAFF.map((member) => {
-                const initials = member.name
-                  .replace(/^(Dr\.|Mrs\.|Mr\.)\s*/, '')
-                  .split(' ')
-                  .slice(0, 2)
-                  .map((w) => w[0])
-                  .join('');
-                return (
-                  <article
-                    key={member.name}
-                    className="rounded-xl border border-[#1d532f]/20 bg-[#ffffff] p-5 flex flex-col justify-between"
-                  >
-                    <div>
-                      <div className="flex items-center gap-3 mb-3">
-                        <div className="w-12 h-12 rounded-lg bg-[#f4f7f5] border border-[#1d532f]/25 text-[#1d532f] font-display font-bold text-base flex items-center justify-center shrink-0">
-                          {initials}
-                        </div>
-                        <div>
-                          <p className="text-xs font-semibold text-[#622423]">{member.role}</p>
-                          <h3 className="font-display text-lg font-bold text-[#141915] leading-snug">
-                            {member.name}
-                          </h3>
-                        </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {FACULTY_AND_STAFF.map((member) => {
+              const configuredPhoto = media.staff[member.id];
+              const resolvedSrc =
+                configuredPhoto?.src !== undefined ? configuredPhoto.src : member.photoSrc;
+              const resolvedAlt = configuredPhoto?.alt ?? member.name;
+              const initials = member.name
+                .replace(/^(Dr\.|Mrs\.|Mr\.)\s*/, '')
+                .split(' ')
+                .slice(0, 2)
+                .map((w) => w[0])
+                .join('');
+              return (
+                <article
+                  key={member.id}
+                  className="rounded-xl border border-[var(--cns-border)] bg-[#ffffff] p-5 flex flex-col justify-between shadow-sm"
+                >
+                  <div>
+                    <div className="flex items-start gap-3.5 mb-3">
+                      <div className="w-16 h-16 rounded-xl overflow-hidden shrink-0">
+                        <SafeImage
+                          src={resolvedSrc}
+                          alt={resolvedAlt}
+                          fallbackLabel={initials}
+                          className="w-16 h-16 rounded-xl object-cover object-top border border-[var(--cns-border)] bg-[#f4f7f5]"
+                        />
                       </div>
-                      <p className="text-sm text-[#363d38] leading-relaxed">
-                        {member.qualifications}
-                      </p>
+                      <div>
+                        <p className="text-xs font-semibold text-[var(--cns-accent-deep)]">
+                          {member.role}
+                        </p>
+                        <h2 className="font-display text-lg font-bold text-[#141915] leading-snug mt-0.5">
+                          {member.name}
+                        </h2>
+                      </div>
                     </div>
-                    {member.photoNote && (
-                      <p className="mt-3 pt-2.5 border-t border-[#1d532f]/10 text-xs text-[#5e5e5e]">
-                        {member.photoNote}
-                      </p>
-                    )}
-                  </article>
-                );
-              })}
-            </div>
-          ) : (
-            <div className="space-y-4">
-              <p className="text-sm text-[#363d38]">
-                Day-to-day policy, admission rules, learning programmes, staff selection, and
-                financial control are decided by the Governing Council (2021–2024) as listed in{' '}
-                <span className="font-mono-tabular text-xs">management.php</span>.
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                {GOVERNING_COUNCIL.map((item, idx) => (
-                  <div
-                    key={`${item.role}-${idx}`}
-                    className={`rounded-xl border p-4 ${
-                      item.isPlaceholder
-                        ? 'border-dashed border-[#c0504d]/40 bg-[#f2dbdb]/25'
-                        : 'border-[#1d532f]/20 bg-[#ffffff]'
-                    }`}
-                  >
-                    <p className="text-xs font-semibold text-[#1d532f]">{item.role}</p>
-                    <h3 className="font-display text-base font-bold text-[#141915] mt-1">
+                    <p className="text-sm text-[#363d38] leading-relaxed">
+                      {member.qualifications}
+                    </p>
+                  </div>
+                  {member.photoNote && (
+                    <p className="mt-3 pt-2.5 border-t border-black/10 text-xs text-[#5e5e5e]">
+                      {member.photoNote}
+                    </p>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  if (currentPage === 'about-management') {
+    return (
+      <section className="py-8 sm:py-12 cns-theme-transition bg-[var(--cns-surface-tint)]/45 min-h-[70vh]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <AboutSubNav
+            title="The Governing Council (2021–2024)"
+            subtitle="management.php"
+          />
+
+          <p className="text-sm text-[#363d38] mb-6 max-w-3xl">
+            Day-to-day policy, admission rules, learning programmes, staff selection, and financial
+            control are decided by the Governing Council (2021–2024) as listed in{' '}
+            <span className="font-mono-tabular text-xs">management.php</span>.
+          </p>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {GOVERNING_COUNCIL.map((item) => {
+              const configuredPhoto = media.council[item.id];
+              const resolvedSrc =
+                configuredPhoto?.src !== undefined ? configuredPhoto.src : item.photoSrc;
+              const resolvedAlt = configuredPhoto?.alt ?? item.name;
+              return (
+                <div
+                  key={item.id}
+                  className={`rounded-xl border p-4 flex items-start gap-3.5 shadow-sm ${
+                    item.isPlaceholder && !resolvedSrc
+                      ? 'border-dashed border-[var(--cns-accent)]/50 bg-[var(--cns-accent-soft)]/50'
+                      : 'border-[var(--cns-border)] bg-[#ffffff]'
+                  }`}
+                >
+                  <div className="w-14 h-16 rounded-lg overflow-hidden shrink-0">
+                    <SafeImage
+                      src={resolvedSrc}
+                      alt={resolvedAlt}
+                      fallbackLabel="Slot"
+                      fallbackClassName="w-14 h-16 rounded-lg border border-dashed border-[var(--cns-accent)]/50 bg-[#ffffff]/70 text-[var(--cns-accent-deep)] text-xs font-mono-tabular flex items-center justify-center"
+                      className="w-14 h-16 rounded-lg object-cover object-top border border-[var(--cns-border)] bg-[#f4f7f5]"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold text-[var(--cns-primary)]">{item.role}</p>
+                    <h2 className="font-display text-base font-bold text-[#141915] mt-0.5 leading-snug">
                       {item.name}
-                    </h3>
+                    </h2>
                     {item.affiliation && (
                       <p className="text-xs text-[#5e5e5e] mt-1 leading-relaxed">
                         {item.affiliation}
                       </p>
                     )}
                   </div>
-                ))}
-              </div>
-            </div>
-          )}
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
+    );
+  }
 
-      {/* SECTION 2: ADMISSIONS, AGE ELIGIBILITY, POLICIES & /cns/ PORTAL */}
-      <section id="admissions" className="py-16 lg:py-20 bg-[#ffffff] border-b border-[#1d532f]/15">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mb-10">
-            <p className="text-xs font-semibold text-[#622423]">
-              Admissions &amp; Policies · policies.php · /cns/ Application Portal
-            </p>
-            <h2
-              className="font-display text-3xl sm:text-4xl font-bold text-[#141915] mt-2"
-              style={{ textWrap: 'balance' }}
-            >
-              Admission Policy, Refund Schedule &amp; Session 2027-28 Portal
-            </h2>
-            <p className="text-base text-[#363d38] leading-relaxed mt-3">
-              {ADMISSION_AND_REFUND_POLICY.governingCouncilResolution}{' '}
-              {ADMISSION_AND_REFUND_POLICY.admissionWindow}
-            </p>
-          </div>
+  // Default: currentPage === 'admission'
+  return (
+    <section className="py-8 sm:py-12 cns-theme-transition bg-[var(--cns-surface-tint)]/45 min-h-[70vh]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div className="pb-5 border-b border-[var(--cns-border)]">
+          <button
+            type="button"
+            onClick={() => navigateTo('home')}
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--cns-primary)] hover:underline mb-1"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            Back to Home Summary
+          </button>
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#141915]">
+            Admission Policy, Eligibility &amp; Online Portal (/cns/)
+          </h1>
+          <p className="text-sm text-[#363d38] mt-2 max-w-3xl leading-relaxed">
+            {ADMISSION_AND_REFUND_POLICY.governingCouncilResolution}{' '}
+            {ADMISSION_AND_REFUND_POLICY.admissionWindow}
+          </p>
+        </div>
 
-          {/* Interactive Parent Age Eligibility Checker */}
-          <div className="rounded-2xl border border-[#1d532f]/25 bg-[#f4f7f5] p-6 sm:p-8 mb-10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-              <div className="lg:col-span-5">
-                <h3 className="font-display text-xl font-bold text-[#141915]">
-                  Check Class Eligibility (Session 2027-28)
-                </h3>
-                <p className="text-sm text-[#363d38] mt-1">
-                  Enter your child’s date of birth to check age as on{' '}
-                  <strong className="font-semibold">31st March, 2027</strong> (aligned with the
-                  /cns/ application form &amp; April 1 NEP 2020 rule).
-                </p>
-                <div className="mt-4">
-                  <label
-                    htmlFor="child-dob"
-                    className="block text-xs font-semibold text-[#1d532f] mb-1.5"
-                  >
-                    Child’s Date of Birth
-                  </label>
-                  <input
-                    id="child-dob"
-                    type="date"
-                    value={dobInput}
-                    onChange={(e) => setDobInput(e.target.value)}
-                    className="w-full sm:w-64 px-3.5 py-2.5 text-sm bg-[#ffffff] border border-[#1d532f]/30 rounded-lg text-[#141915] font-mono-tabular focus:outline-2 focus:outline-[#1d532f]"
-                  />
-                </div>
-              </div>
-
-              <div className="lg:col-span-7">
-                {ageResult ? (
-                  <div className="rounded-xl border border-[#1d532f]/20 bg-[#ffffff] p-5">
-                    <p className="text-xs font-mono-tabular text-[#5e5e5e]">
-                      Age as on 31st March, 2027: {ageResult.years} years, {ageResult.months} months
-                    </p>
-                    {ageResult.matchedClass ? (
-                      <div className="mt-2">
-                        <p className="font-display text-2xl font-bold text-[#1d532f]">
-                          Eligible for{' '}
-                          {ageResult.matchedClass.alternateTitle ?? ageResult.matchedClass.title}
-                        </p>
-                        <p className="text-sm text-[#363d38] mt-1">
-                          {ageResult.matchedClass.ageApril1}
-                        </p>
-                        <p className="text-xs font-mono-tabular text-[#5e5e5e] mt-2">
-                          Summer: {ageResult.matchedClass.summerTiming} · Winter:{' '}
-                          {ageResult.matchedClass.winterTiming}
-                        </p>
-                      </div>
-                    ) : (
-                      <div className="mt-2">
-                        <p className="font-display text-xl font-bold text-[#622423]">
-                          Outside 2+ to 6 Years Pre-Primary Bracket
-                        </p>
-                        <p className="text-sm text-[#363d38] mt-1">
-                          Campus Nursery School admits children aged 2+ to under 6 years across Play
-                          Group, Nursery, KG, and Prep.
-                        </p>
-                      </div>
-                    )}
-                  </div>
-                ) : (
-                  <div className="rounded-xl border border-[#1d532f]/20 bg-[#ffffff] p-5 text-sm text-[#5e5e5e]">
-                    Select a date of birth to view class eligibility.
-                  </div>
-                )}
+        {/* Interactive Parent Age Eligibility Checker */}
+        <div className="rounded-2xl border border-[var(--cns-border)] bg-[#ffffff] p-6 sm:p-8 shadow-sm">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div className="lg:col-span-5">
+              <h2 className="font-display text-xl font-bold text-[#141915]">
+                Check Class Eligibility (Session 2027-28)
+              </h2>
+              <p className="text-sm text-[#363d38] mt-1">
+                Enter your child’s date of birth to check age as on{' '}
+                <strong className="font-semibold">31st March, 2027</strong> (aligned with the
+                /cns/ application form &amp; April 1 NEP 2020 rule).
+              </p>
+              <div className="mt-4">
+                <label
+                  htmlFor="child-dob"
+                  className="block text-xs font-semibold text-[var(--cns-primary)] mb-1.5"
+                >
+                  Child’s Date of Birth
+                </label>
+                <input
+                  id="child-dob"
+                  type="date"
+                  value={dobInput}
+                  onChange={(e) => setDobInput(e.target.value)}
+                  className="w-full sm:w-64 px-3.5 py-2.5 text-sm bg-[#fcfcfc] border border-[var(--cns-border)] rounded-lg text-[#141915] font-mono-tabular focus:outline-2 focus:outline-[var(--cns-primary)]"
+                />
               </div>
             </div>
-          </div>
 
-          {/* Admissions Sub-Navigation Tabs */}
+            <div className="lg:col-span-7">
+              {ageResult ? (
+                <div className="rounded-xl border border-[var(--cns-border)] bg-[var(--cns-surface-tint)] p-5">
+                  <p className="text-xs font-mono-tabular text-[#5e5e5e]">
+                    Age as on 31st March, 2027: {ageResult.years} years, {ageResult.months} months
+                  </p>
+                  {ageResult.matchedClass ? (
+                    <div className="mt-2">
+                      <p className="font-display text-2xl font-bold text-[var(--cns-primary)]">
+                        Eligible for{' '}
+                        {ageResult.matchedClass.alternateTitle ?? ageResult.matchedClass.title}
+                      </p>
+                      <p className="text-sm text-[#363d38] mt-1">
+                        {ageResult.matchedClass.ageApril1}
+                      </p>
+                      <p className="text-xs font-mono-tabular text-[#5e5e5e] mt-2">
+                        Summer: {ageResult.matchedClass.summerTiming} · Winter:{' '}
+                        {ageResult.matchedClass.winterTiming}
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="mt-2">
+                      <p className="font-display text-xl font-bold text-[var(--cns-accent-deep)]">
+                        Outside 2+ to 6 Years Pre-Primary Bracket
+                      </p>
+                      <p className="text-sm text-[#363d38] mt-1">
+                        Campus Nursery School admits children aged 2+ to under 6 years across Play
+                        Group, Nursery, KG, and Prep.
+                      </p>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div className="rounded-xl border border-[var(--cns-border)] bg-[var(--cns-surface-tint)] p-5 text-sm text-[#5e5e5e]">
+                  Select a date of birth to view class eligibility.
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Admissions Sub-Navigation Tabs */}
+        <div>
           <div
             role="tablist"
             aria-label="Admission details tabs"
-            className="inline-flex flex-wrap items-center gap-1 p-1 bg-[#f4f7f5] border border-[#1d532f]/15 rounded-lg mb-6"
+            className="inline-flex flex-wrap items-center gap-1 p-1 bg-[#ffffff] border border-[var(--cns-border)] rounded-lg mb-6"
           >
             {[
               { id: 'policy', label: 'Documents & Concessions (policies.php)' },
@@ -341,8 +344,8 @@ export const CommunityAndAdmissions: React.FC = () => {
                 }}
                 className={`px-4 py-2 text-xs sm:text-sm font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
                   admissionTab === tab.id
-                    ? 'bg-[#1d532f] text-white'
-                    : 'text-[#363d38] hover:text-[#1d532f]'
+                    ? 'bg-[var(--cns-primary)] text-white'
+                    : 'text-[#363d38] hover:text-[var(--cns-primary)]'
                 }`}
               >
                 {tab.label}
@@ -350,40 +353,79 @@ export const CommunityAndAdmissions: React.FC = () => {
             ))}
           </div>
 
-          {/* TAB 1: Documents & Fee Concessions */}
           {admissionTab === 'policy' && (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              <div className="lg:col-span-7 rounded-xl border border-[#1d532f]/20 bg-[#fcfcfc] p-6">
-                <div className="flex items-center gap-2 text-[#1d532f] mb-4">
-                  <FileCheck2 className="w-5 h-5" />
-                  <h3 className="font-display text-xl font-bold text-[#141915]">
-                    Required Documents Checklist (School Policy)
-                  </h3>
+              <div className="lg:col-span-7 rounded-xl border border-[var(--cns-border)] bg-[#ffffff] p-6 sm:p-8 shadow-sm space-y-5">
+                <div className="text-center pb-3 border-b border-black/10">
+                  <h2 className="font-display text-xl sm:text-2xl font-bold uppercase tracking-wide text-[#141915] underline underline-offset-4">
+                    Admission Policy
+                  </h2>
                 </div>
-                <ul className="space-y-2.5 text-sm sm:text-base text-[#363d38]">
-                  {ADMISSION_AND_REFUND_POLICY.schoolDocumentsChecklist.map((doc, idx) => (
-                    <li key={doc} className="flex items-start gap-2.5">
-                      <span className="font-mono-tabular text-xs font-semibold text-[#1d532f] mt-1">
-                        {String(idx + 1).padStart(2, '0')}.
-                      </span>
-                      <span>{doc}</span>
-                    </li>
-                  ))}
-                </ul>
+
+                <p className="text-sm sm:text-base text-[#363d38] leading-relaxed text-justify">
+                  {ADMISSION_AND_REFUND_POLICY.admissionPolicyIntro}
+                </p>
+
+                <div>
+                  <h3 className="text-sm sm:text-base font-bold text-[#141915]">
+                    {ADMISSION_AND_REFUND_POLICY.ageSectionHeading}
+                  </h3>
+                  <ul className="mt-2 pl-5 space-y-1 text-sm sm:text-base text-[#363d38] list-disc">
+                    {ADMISSION_AND_REFUND_POLICY.ageBullets.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div>
+                  <h3 className="text-sm sm:text-base font-bold text-[#141915]">
+                    2. Admission Procedure
+                  </h3>
+                  <p className="mt-1.5 text-sm sm:text-base text-[#363d38] leading-relaxed text-justify">
+                    {ADMISSION_AND_REFUND_POLICY.admissionWindow}
+                  </p>
+                  <div className="mt-3 flex items-center gap-2 text-[var(--cns-primary)]">
+                    <FileCheck2 className="w-4 h-4 shrink-0" />
+                    <p className="text-sm font-semibold text-[#141915]">
+                      The following documents are required for new admission (duly attested by
+                      either of the parent):-
+                    </p>
+                  </div>
+                  <ul className="mt-2.5 pl-4 space-y-1.5 text-sm text-[#363d38]">
+                    {ADMISSION_AND_REFUND_POLICY.schoolDocumentsChecklist.map((doc) => (
+                      <li key={doc}>{doc}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div>
+                  <h3 className="text-sm sm:text-base font-bold text-[#141915]">
+                    3. Fee Concession
+                  </h3>
+                  <p className="mt-1.5 text-sm sm:text-base text-[#363d38] leading-relaxed text-justify">
+                    {ADMISSION_AND_REFUND_POLICY.concessionParagraph}
+                  </p>
+                </div>
+
+                <p className="pt-2 border-t border-black/10 text-sm font-medium text-[#141915]">
+                  {ADMISSION_AND_REFUND_POLICY.effectiveClause}
+                </p>
               </div>
 
-              <div className="lg:col-span-5 rounded-xl border border-[#1d532f]/20 bg-[#fcfcfc] p-6">
-                <h3 className="font-display text-xl font-bold text-[#141915] mb-4">
-                  Fee Concessions
-                </h3>
+              <div className="lg:col-span-5 rounded-xl border border-[var(--cns-border)] bg-[#ffffff] p-6 shadow-sm self-start">
+                <h2 className="font-display text-xl font-bold text-[#141915] mb-4">
+                  Fee Concession Eligibility
+                </h2>
                 <div className="space-y-3">
                   {ADMISSION_AND_REFUND_POLICY.concessions.map((c) => (
                     <div
                       key={c.category}
-                      className="pb-3 border-b border-[#1d532f]/10 last:border-b-0 last:pb-0"
+                      className="pb-3 border-b border-black/10 last:border-b-0 last:pb-0"
                     >
                       <p className="text-sm font-semibold text-[#141915]">{c.category}</p>
-                      <p className="text-xs sm:text-sm text-[#363d38] mt-0.5">{c.basis}</p>
+                      <p className="text-xs sm:text-sm text-[#363d38] mt-0.5 text-justify">
+                        {c.basis}
+                      </p>
                     </div>
                   ))}
                 </div>
@@ -391,93 +433,123 @@ export const CommunityAndAdmissions: React.FC = () => {
             </div>
           )}
 
-          {/* TAB 2: Fee Refund Schedule */}
           {admissionTab === 'refund' && (
-            <div className="rounded-xl border border-[#1d532f]/20 bg-[#fcfcfc] overflow-hidden">
-              <div className="px-6 py-4 bg-[#f4f7f5] border-b border-[#1d532f]/15 flex items-center gap-2">
-                <ShieldAlert className="w-4 h-4 text-[#622423]" />
-                <h3 className="font-display text-lg font-bold text-[#141915]">
-                  Fee Refund Policy (Governing Council 12.02.2022)
-                </h3>
+            <div className="space-y-6">
+              <div className="rounded-xl border border-[var(--cns-border)] bg-[#ffffff] p-6 sm:p-8 shadow-sm space-y-5">
+                <div className="text-center pb-3 border-b border-black/10">
+                  <h2 className="font-display text-xl sm:text-2xl font-bold uppercase tracking-wide text-[#141915] underline underline-offset-4">
+                    Fee Refund Policy
+                  </h2>
+                </div>
+
+                <p className="text-sm sm:text-base text-[#363d38] leading-relaxed text-justify">
+                  {ADMISSION_AND_REFUND_POLICY.feeRefundIntro}
+                </p>
+
+                <ol className="space-y-3 text-sm sm:text-base text-[#363d38] leading-relaxed text-justify">
+                  {ADMISSION_AND_REFUND_POLICY.feeRefundClauses.map((clause, idx) => (
+                    <li key={idx} className="flex items-start gap-2.5">
+                      <span className="font-mono-tabular font-bold text-[#141915] shrink-0">
+                        {idx + 1}.
+                      </span>
+                      <span>{clause}</span>
+                    </li>
+                  ))}
+                </ol>
+
+                <p className="pt-2 border-t border-black/10 text-sm font-medium text-[#141915]">
+                  {ADMISSION_AND_REFUND_POLICY.effectiveClause}
+                </p>
               </div>
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse">
-                  <thead>
-                    <tr className="border-b border-[#1d532f]/15 text-xs font-semibold text-[#5e5e5e] bg-[#ffffff]">
-                      <th className="py-3.5 px-6">Withdrawal Window</th>
-                      <th className="py-3.5 px-6">Deduction</th>
-                      <th className="py-3.5 px-6">Refund &amp; Cheque Return</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[#1d532f]/10 text-sm text-[#141915]">
-                    {ADMISSION_AND_REFUND_POLICY.refundSchedule.map((row) => (
-                      <tr key={row.window} className="bg-[#ffffff]">
-                        <td className="py-4 px-6 font-semibold font-mono-tabular whitespace-nowrap">
-                          {row.window}
-                        </td>
-                        <td className="py-4 px-6 text-[#622423] font-medium font-mono-tabular">
-                          {row.deduction}
-                        </td>
-                        <td className="py-4 px-6 text-[#363d38]">{row.refund}</td>
+
+              <div className="rounded-xl border border-[var(--cns-border)] bg-[#ffffff] overflow-hidden shadow-sm">
+                <div className="px-6 py-4 bg-[var(--cns-surface-tint)] border-b border-[var(--cns-border)] flex items-center gap-2">
+                  <ShieldAlert className="w-4 h-4 text-[var(--cns-accent-deep)]" />
+                  <h3 className="font-display text-lg font-bold text-[#141915]">
+                    Fee Refund Quick Summary (Governing Council 12.02.2022)
+                  </h3>
+                </div>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse">
+                    <thead>
+                      <tr className="border-b border-black/10 text-xs font-semibold text-[#5e5e5e] bg-[#ffffff]">
+                        <th className="py-3.5 px-6 text-left">Withdrawal Window</th>
+                        <th className="py-3.5 px-6 text-left sm:text-right">Deduction</th>
+                        <th className="py-3.5 px-6 text-left">Refund &amp; Cheque Return</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
+                    </thead>
+                    <tbody className="divide-y divide-black/10 text-sm text-[#141915]">
+                      {ADMISSION_AND_REFUND_POLICY.refundSchedule.map((row) => (
+                        <tr key={row.window} className="bg-[#ffffff]">
+                          <td className="py-4 px-6 font-semibold font-mono-tabular">
+                            {row.window}
+                          </td>
+                          <td className="py-4 px-6 text-left sm:text-right text-[var(--cns-accent-deep)] font-medium font-mono-tabular">
+                            {row.deduction}
+                          </td>
+                          <td className="py-4 px-6 text-[#363d38]">{row.refund}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               </div>
             </div>
           )}
 
-          {/* TAB 3: /cns/ Application Portal Session 2027-28 Interactive Template */}
           {admissionTab === 'portal' && (
-            <div className="rounded-2xl border border-[#1d532f]/25 bg-[#fcfcfc] p-6 sm:p-8">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#1d532f]/15 mb-6">
-                <div>
-                  <p className="text-xs font-mono-tabular text-[#622423]">
-                    https://www.campusnurseryschool.org/cns/
-                  </p>
-                  <h3 className="font-display text-2xl font-bold text-[#141915] mt-1">
-                    Application Form Session 2027-28
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#5e5e5e] mt-0.5">
-                    Welcome to the Campus Nursery School · Interactive template preview
-                  </p>
-                </div>
+            <div className="rounded-2xl border border-[var(--cns-border)] bg-[#ffffff] p-6 sm:p-8 shadow-sm">
+              <div className="text-center pb-6 border-b border-[var(--cns-border)] mb-6 space-y-2">
+                <p className="text-xs font-mono-tabular text-[var(--cns-accent-deep)]">
+                  https://www.campusnurseryschool.org/cns/
+                </p>
+                <p className="font-display text-xl sm:text-2xl font-bold uppercase tracking-wide text-[#141915]">
+                  Campus Nursery School
+                </p>
+                <p className="text-xs sm:text-sm italic text-[#5e5e5e]">
+                  University of Rajasthan, Jaipur
+                </p>
+                <h2 className="font-display text-xl sm:text-2xl font-bold text-[var(--cns-primary)]">
+                  Application Form Session 2027-28
+                </h2>
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#363d38]">
+                  Welcome to the Campus Nursery School
+                </p>
 
-                <div className="inline-flex items-center gap-1 p-1 bg-[#f4f7f5] border border-[#1d532f]/15 rounded-lg self-start">
-                  {[
-                    { id: 'signup', label: 'New User Sign Up' },
-                    { id: 'signin', label: 'Registered User' },
-                    { id: 'forgot', label: 'Forgot Password' },
-                  ].map((m) => (
-                    <button
-                      key={m.id}
-                      type="button"
-                      onClick={() => {
-                        setPortalMode(m.id as 'signup' | 'signin' | 'forgot');
-                        setPortalFeedback(null);
-                      }}
-                      className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
-                        portalMode === m.id
-                          ? 'bg-[#1d532f] text-white'
-                          : 'text-[#363d38] hover:text-[#1d532f]'
-                      }`}
-                    >
-                      {m.label}
-                    </button>
-                  ))}
+                <div className="pt-2 flex justify-center">
+                  <div className="inline-flex flex-wrap items-center justify-center gap-1 p-1 bg-[var(--cns-surface-tint)] border border-[var(--cns-border)] rounded-lg">
+                    {[
+                      { id: 'signup', label: 'New User Sign Up' },
+                      { id: 'signin', label: 'Registered User' },
+                      { id: 'forgot', label: 'Forgot Password' },
+                    ].map((m) => (
+                      <button
+                        key={m.id}
+                        type="button"
+                        onClick={() => {
+                          setPortalMode(m.id as 'signup' | 'signin' | 'forgot');
+                          setPortalFeedback(null);
+                        }}
+                        className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                          portalMode === m.id
+                            ? 'bg-[var(--cns-primary)] text-white'
+                            : 'text-[#363d38] hover:text-[var(--cns-primary)]'
+                        }`}
+                      >
+                        {m.label}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                {/* Form Column */}
                 <div className="lg:col-span-6">
                   {portalMode === 'signup' && (
                     <form onSubmit={handleSignupSubmit} className="space-y-4">
-                      <div>
-                        <p className="text-sm font-semibold text-[#141915]">
-                          New User (All fields are mandatory)
-                        </p>
-                      </div>
+                      <p className="text-sm font-semibold text-[#141915]">
+                        New User (All fields are mandatory)
+                      </p>
                       <div>
                         <label
                           htmlFor="portal-student-name"
@@ -493,7 +565,7 @@ export const CommunityAndAdmissions: React.FC = () => {
                             setSignupForm({ ...signupForm, studentName: e.target.value })
                           }
                           placeholder="Full name of student"
-                          className="w-full px-3.5 py-2.5 text-sm bg-[#ffffff] border border-[#1d532f]/25 rounded-lg focus:outline-2 focus:outline-[#1d532f]"
+                          className="w-full px-3.5 py-2.5 text-sm bg-[#fcfcfc] border border-[var(--cns-border)] rounded-lg focus:outline-2 focus:outline-[var(--cns-primary)]"
                         />
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -512,7 +584,7 @@ export const CommunityAndAdmissions: React.FC = () => {
                               setSignupForm({ ...signupForm, email: e.target.value })
                             }
                             placeholder="parent@example.com"
-                            className="w-full px-3.5 py-2.5 text-sm bg-[#ffffff] border border-[#1d532f]/25 rounded-lg focus:outline-2 focus:outline-[#1d532f]"
+                            className="w-full px-3.5 py-2.5 text-sm bg-[#fcfcfc] border border-[var(--cns-border)] rounded-lg focus:outline-2 focus:outline-[var(--cns-primary)]"
                           />
                         </div>
                         <div>
@@ -531,7 +603,7 @@ export const CommunityAndAdmissions: React.FC = () => {
                               setSignupForm({ ...signupForm, mobile: e.target.value })
                             }
                             placeholder="9413011084"
-                            className="w-full px-3.5 py-2.5 text-sm bg-[#ffffff] border border-[#1d532f]/25 rounded-lg font-mono-tabular focus:outline-2 focus:outline-[#1d532f]"
+                            className="w-full px-3.5 py-2.5 text-sm bg-[#fcfcfc] border border-[var(--cns-border)] rounded-lg font-mono-tabular focus:outline-2 focus:outline-[var(--cns-primary)]"
                           />
                         </div>
                       </div>
@@ -550,7 +622,7 @@ export const CommunityAndAdmissions: React.FC = () => {
                             onChange={(e) =>
                               setSignupForm({ ...signupForm, password: e.target.value })
                             }
-                            className="w-full px-3.5 py-2.5 text-sm bg-[#ffffff] border border-[#1d532f]/25 rounded-lg focus:outline-2 focus:outline-[#1d532f]"
+                            className="w-full px-3.5 py-2.5 text-sm bg-[#fcfcfc] border border-[var(--cns-border)] rounded-lg focus:outline-2 focus:outline-[var(--cns-primary)]"
                           />
                         </div>
                         <div>
@@ -567,7 +639,7 @@ export const CommunityAndAdmissions: React.FC = () => {
                             onChange={(e) =>
                               setSignupForm({ ...signupForm, confirmPassword: e.target.value })
                             }
-                            className="w-full px-3.5 py-2.5 text-sm bg-[#ffffff] border border-[#1d532f]/25 rounded-lg focus:outline-2 focus:outline-[#1d532f]"
+                            className="w-full px-3.5 py-2.5 text-sm bg-[#fcfcfc] border border-[var(--cns-border)] rounded-lg focus:outline-2 focus:outline-[var(--cns-primary)]"
                           />
                         </div>
                       </div>
@@ -578,13 +650,13 @@ export const CommunityAndAdmissions: React.FC = () => {
                           onChange={(e) =>
                             setSignupForm({ ...signupForm, agreed: e.target.checked })
                           }
-                          className="mt-0.5 accent-[#1d532f]"
+                          className="mt-0.5 accent-[var(--cns-primary)]"
                         />
                         <span>By clicking Sign Up, you agree to our Terms and Policy.</span>
                       </label>
                       <button
                         type="submit"
-                        className="px-5 py-2.5 text-sm font-semibold text-white bg-[#1d532f] hover:bg-[#153e23] rounded-lg transition-colors"
+                        className="px-5 py-2.5 text-sm font-semibold text-white bg-[var(--cns-primary)] hover:bg-[var(--cns-primary-dark)] rounded-lg transition-colors"
                       >
                         Sign Up
                       </button>
@@ -610,7 +682,7 @@ export const CommunityAndAdmissions: React.FC = () => {
                           onChange={(e) =>
                             setSigninForm({ ...signinForm, identifier: e.target.value })
                           }
-                          className="w-full px-3.5 py-2.5 text-sm bg-[#ffffff] border border-[#1d532f]/25 rounded-lg focus:outline-2 focus:outline-[#1d532f]"
+                          className="w-full px-3.5 py-2.5 text-sm bg-[#fcfcfc] border border-[var(--cns-border)] rounded-lg focus:outline-2 focus:outline-[var(--cns-primary)]"
                         />
                       </div>
                       <div>
@@ -627,12 +699,12 @@ export const CommunityAndAdmissions: React.FC = () => {
                           onChange={(e) =>
                             setSigninForm({ ...signinForm, password: e.target.value })
                           }
-                          className="w-full px-3.5 py-2.5 text-sm bg-[#ffffff] border border-[#1d532f]/25 rounded-lg focus:outline-2 focus:outline-[#1d532f]"
+                          className="w-full px-3.5 py-2.5 text-sm bg-[#fcfcfc] border border-[var(--cns-border)] rounded-lg focus:outline-2 focus:outline-[var(--cns-primary)]"
                         />
                       </div>
                       <button
                         type="submit"
-                        className="px-5 py-2.5 text-sm font-semibold text-white bg-[#1d532f] hover:bg-[#153e23] rounded-lg transition-colors"
+                        className="px-5 py-2.5 text-sm font-semibold text-white bg-[var(--cns-primary)] hover:bg-[var(--cns-primary-dark)] rounded-lg transition-colors"
                       >
                         Sign In
                       </button>
@@ -656,12 +728,12 @@ export const CommunityAndAdmissions: React.FC = () => {
                           type="text"
                           value={forgotIdentifier}
                           onChange={(e) => setForgotIdentifier(e.target.value)}
-                          className="w-full px-3.5 py-2.5 text-sm bg-[#ffffff] border border-[#1d532f]/25 rounded-lg focus:outline-2 focus:outline-[#1d532f]"
+                          className="w-full px-3.5 py-2.5 text-sm bg-[#fcfcfc] border border-[var(--cns-border)] rounded-lg focus:outline-2 focus:outline-[var(--cns-primary)]"
                         />
                       </div>
                       <button
                         type="submit"
-                        className="px-5 py-2.5 text-sm font-semibold text-white bg-[#1d532f] hover:bg-[#153e23] rounded-lg transition-colors"
+                        className="px-5 py-2.5 text-sm font-semibold text-white bg-[var(--cns-primary)] hover:bg-[var(--cns-primary-dark)] rounded-lg transition-colors"
                       >
                         Request Password Reset
                       </button>
@@ -671,39 +743,38 @@ export const CommunityAndAdmissions: React.FC = () => {
                   {portalFeedback && (
                     <div
                       role="status"
-                      className="mt-4 rounded-lg border border-[#1d532f]/25 bg-[#f4f7f5] px-4 py-3 text-sm text-[#141915]"
+                      className="mt-4 rounded-lg border border-[var(--cns-border)] bg-[var(--cns-surface-tint)] px-4 py-3 text-sm text-[#141915]"
                     >
                       {portalFeedback}
                     </div>
                   )}
                 </div>
 
-                {/* Documents Required for Uploading & Age Criteria Column */}
-                <div className="lg:col-span-6 space-y-5 lg:pl-6 lg:border-l border-[#1d532f]/15">
+                <div className="lg:col-span-6 space-y-5 lg:pl-6 lg:border-l border-[var(--cns-border)]">
                   <div>
-                    <h4 className="font-display text-lg font-bold text-[#141915]">
+                    <h3 className="font-display text-lg font-bold text-[#141915]">
                       Age (in years) as on 31st March, 2027
-                    </h4>
+                    </h3>
                     <div className="mt-2 grid grid-cols-2 gap-2 text-xs sm:text-sm font-mono-tabular">
-                      <div className="rounded-lg bg-[#ffffff] border border-[#1d532f]/15 px-3 py-2">
+                      <div className="rounded-lg bg-[var(--cns-surface-tint)] border border-[var(--cns-border)] px-3 py-2">
                         Playgroup : 2+ to 3 years
                       </div>
-                      <div className="rounded-lg bg-[#ffffff] border border-[#1d532f]/15 px-3 py-2">
+                      <div className="rounded-lg bg-[var(--cns-surface-tint)] border border-[var(--cns-border)] px-3 py-2">
                         Nursery : 3+ to 4 years
                       </div>
-                      <div className="rounded-lg bg-[#ffffff] border border-[#1d532f]/15 px-3 py-2">
+                      <div className="rounded-lg bg-[var(--cns-surface-tint)] border border-[var(--cns-border)] px-3 py-2">
                         KG : 4+ to 5 years
                       </div>
-                      <div className="rounded-lg bg-[#ffffff] border border-[#1d532f]/15 px-3 py-2">
+                      <div className="rounded-lg bg-[var(--cns-surface-tint)] border border-[var(--cns-border)] px-3 py-2">
                         Prep : 5+ to 6 years
                       </div>
                     </div>
                   </div>
 
                   <div>
-                    <h4 className="font-display text-lg font-bold text-[#141915]">
+                    <h3 className="font-display text-lg font-bold text-[#141915]">
                       Documents Required for Uploading
-                    </h4>
+                    </h3>
                     <p className="text-xs text-[#5e5e5e] mt-0.5 mb-2.5">
                       Please keep the following documents ready for uploading on /cns/:
                     </p>
@@ -718,7 +789,7 @@ export const CommunityAndAdmissions: React.FC = () => {
             </div>
           )}
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 };
