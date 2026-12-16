@@ -31,4 +31,4 @@ jobs:
           username: ${{ secrets.SERVER_USER }}
           password: ${{ secrets.SERVER_PASSWORD }}
           local-dir: ./dist/
-          server-dir: /public_html/
+          server-dir: /home3/campu748/grand-copper-orangutan.119-18-54-32.cpanel.site/
