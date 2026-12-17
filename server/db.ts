@@ -77,21 +77,63 @@ const INITIAL_MEDIA_SEED: {
 }[] = [
   {
     section_folder: 'front-page',
-    image_url: './assets/images/hero/annual-function-leadership.jpg',
-    caption: 'Annual Function & 60th Diamond Jubilee (2024–2025) · index_in.php',
+    image_url: './assets/images/gallery/celebrations-1.jpg',
+    caption: 'Annual Function & Cultural Showcase',
     display_order: 1,
   },
   {
     section_folder: 'front-page',
     image_url: './assets/images/hero/campus-building-collage.jpg',
-    caption: 'School Building, Jungle Gym & Outdoor Swings · infrastructure.php',
+    caption: 'School Building, Jungle Gym & Outdoor Swings',
     display_order: 2,
   },
   {
     section_folder: 'front-page',
     image_url: './assets/images/hero/outdoor-hula-hoops.jpg',
-    caption: 'Open Green Lawn & Outdoor Play Area · gallery.php',
+    caption: 'Open Green Lawn & Outdoor Play Area',
     display_order: 3,
+  },
+  {
+    section_folder: 'front-page',
+    image_url: '/assets/aistudio/DSC_7907_ebc53116.JPG',
+    caption: 'Indoor Yoga, Meditation & Mindfulness Session',
+    display_order: 4,
+  },
+  {
+    section_folder: 'front-page',
+    image_url: '/assets/aistudio/CNS-0-2023-11-05-21-08-33_4d391f0f.jpg',
+    caption: 'Annual Function Faculty & Staff Group',
+    display_order: 5,
+  },
+  {
+    section_folder: 'front-page',
+    image_url: '/assets/aistudio/DSC_7840_30106712.JPG',
+    caption: 'Morning Assembly & Prayer on Campus Lawn',
+    display_order: 6,
+  },
+  {
+    section_folder: 'front-page',
+    image_url: '/assets/aistudio/NUR6-min_ed885655.jpg',
+    caption: 'Festive Floral Rangoli & Celebration in Hall',
+    display_order: 7,
+  },
+  {
+    section_folder: 'front-page',
+    image_url: '/assets/aistudio/DSC_7939_41f46587.JPG',
+    caption: 'Outdoor Tyre Play in Front of School Building',
+    display_order: 8,
+  },
+  {
+    section_folder: 'front-page',
+    image_url: '/assets/aistudio/DSC_8259_ac3c65ac.JPG',
+    caption: 'Director & Faculty Team at Campus Entrance',
+    display_order: 9,
+  },
+  {
+    section_folder: 'front-page',
+    image_url: '/assets/aistudio/WhatsApp_Image_2026-12-15_at_20.23.37_38d77657.jpeg',
+    caption: 'Hands-On Sensory & Culinary Activity Outdoors',
+    display_order: 10,
   },
   {
     section_folder: 'gallery',
@@ -255,6 +297,11 @@ export function getDb(): Database.Database {
       created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
       updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );
+
+    CREATE TABLE IF NOT EXISTS app_migrations (
+      name TEXT PRIMARY KEY,
+      applied_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    );
   `);
 
   const insertSection = db.prepare(
@@ -281,6 +328,50 @@ export function getDb(): Database.Database {
       }
     });
     seedPhotosTx();
+    db.prepare('INSERT OR IGNORE INTO app_migrations (name) VALUES (?)').run('front_page_10_slides_v1');
+  } else {
+    // Keep previously seeded front-page photos aligned after leadership update
+    db.prepare(
+      `UPDATE media_photos
+       SET image_url = './assets/images/gallery/celebrations-1.jpg',
+           caption = 'Annual Function & Cultural Showcase'
+       WHERE section_folder = 'front-page'
+         AND image_url = './assets/images/hero/annual-function-leadership.jpg'`
+    ).run();
+    db.prepare(
+      `UPDATE media_photos
+       SET caption = 'School Building, Jungle Gym & Outdoor Swings'
+       WHERE section_folder = 'front-page'
+         AND image_url = './assets/images/hero/campus-building-collage.jpg'
+         AND caption LIKE '%infrastructure.php%'`
+    ).run();
+    db.prepare(
+      `UPDATE media_photos
+       SET caption = 'Open Green Lawn & Outdoor Play Area'
+       WHERE section_folder = 'front-page'
+         AND image_url = './assets/images/hero/outdoor-hula-hoops.jpg'`
+    ).run();
+
+    const migrationDone = db
+      .prepare('SELECT 1 FROM app_migrations WHERE name = ?')
+      .get('front_page_10_slides_v1');
+    if (!migrationDone) {
+      const hasUrl = db.prepare(
+        'SELECT 1 FROM media_photos WHERE section_folder = ? AND image_url = ?'
+      );
+      const insertFrontPhoto = db.prepare(
+        'INSERT INTO media_photos (section_folder, image_url, caption, display_order, is_active) VALUES (?, ?, ?, ?, 1)'
+      );
+      const migrateTx = db.transaction(() => {
+        for (const item of INITIAL_MEDIA_SEED.filter((s) => s.section_folder === 'front-page')) {
+          if (!hasUrl.get(item.section_folder, item.image_url)) {
+            insertFrontPhoto.run(item.section_folder, item.image_url, item.caption, item.display_order);
+          }
+        }
+        db.prepare('INSERT OR IGNORE INTO app_migrations (name) VALUES (?)').run('front_page_10_slides_v1');
+      });
+      migrateTx();
+    }
   }
 
   dbInstance = db;

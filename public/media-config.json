@@ -2,19 +2,54 @@
   "_guide": "Upload new photos into assets/images/<category>/ on your server and update the file paths below. Changes take effect immediately without editing React code or rebuilding.",
   "heroSlides": [
     {
-      "src": "./assets/images/hero/annual-function-leadership.jpg",
-      "alt": "Campus Nursery School Annual Function felicitation with school leadership and guests on stage",
-      "caption": "Annual Function & 60th Diamond Jubilee (2024–2025) · index_in.php"
+      "src": "./assets/images/gallery/celebrations-1.jpg",
+      "alt": "Children performing on stage during the Campus Nursery School Annual Function",
+      "caption": "Annual Function & Cultural Showcase"
     },
     {
       "src": "./assets/images/hero/campus-building-collage.jpg",
       "alt": "Campus Nursery School building exterior, jungle gym, and swings at University of Rajasthan Campus",
-      "caption": "School Building, Jungle Gym & Outdoor Swings · infrastructure.php"
+      "caption": "School Building, Jungle Gym & Outdoor Swings"
     },
     {
       "src": "./assets/images/hero/outdoor-hula-hoops.jpg",
       "alt": "Children playing with hula hoops on the lush green Campus Nursery School lawn with swings and slides",
-      "caption": "Open Green Lawn & Outdoor Play Area · gallery.php"
+      "caption": "Open Green Lawn & Outdoor Play Area"
+    },
+    {
+      "src": "/assets/aistudio/DSC_7907_ebc53116.JPG",
+      "alt": "Children practicing guided yoga and meditation on mats inside the school activity hall",
+      "caption": "Indoor Yoga, Meditation & Mindfulness Session"
+    },
+    {
+      "src": "/assets/aistudio/CNS-0-2023-11-05-21-08-33_4d391f0f.jpg",
+      "alt": "Campus Nursery School faculty and staff gathered on stage during the Annual Function",
+      "caption": "Annual Function Faculty & Staff Group"
+    },
+    {
+      "src": "/assets/aistudio/DSC_7840_30106712.JPG",
+      "alt": "Children and teachers gathered on the lawn outside Campus Nursery School for morning assembly",
+      "caption": "Morning Assembly & Prayer on Campus Lawn"
+    },
+    {
+      "src": "/assets/aistudio/NUR6-min_ed885655.jpg",
+      "alt": "Young students standing beside a vibrant floral rangoli and ceremonial lamp in the school hall",
+      "caption": "Festive Floral Rangoli & Celebration in Hall"
+    },
+    {
+      "src": "/assets/aistudio/DSC_7939_41f46587.JPG",
+      "alt": "Students playing with colourful red and yellow tyres in front of the Campus Nursery School building",
+      "caption": "Outdoor Tyre Play in Front of School Building"
+    },
+    {
+      "src": "/assets/aistudio/DSC_8259_ac3c65ac.JPG",
+      "alt": "Director Dr. Ritu Dak and Campus Nursery School faculty standing at the school entrance",
+      "caption": "Director & Faculty Team at Campus Entrance"
+    },
+    {
+      "src": "/assets/aistudio/WhatsApp_Image_2026-12-15_at_20.23.37_38d77657.jpeg",
+      "alt": "Dr. Ritu Dak guiding young children with fresh tomatoes and herbs on a traditional grinding stone",
+      "caption": "Hands-On Sensory & Culinary Activity Outdoors"
     }
   ],
   "birthdayCard": {

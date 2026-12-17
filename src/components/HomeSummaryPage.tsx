@@ -121,15 +121,28 @@ export const HomeSummaryPage: React.FC = () => {
   const [todayLabel, setTodayLabel] = useState<string>('15-12-2026');
 
   const slides = media.heroSlides;
-  const safeSlideIdx = heroSlideIdx % slides.length;
+  const safeSlideIdx = slides.length > 0 ? heroSlideIdx % slides.length : 0;
   const activeSlide = slides[safeSlideIdx] ?? slides[0];
 
+  const getHeroObjectPositionClass = (src?: string) => {
+    if (!src) return 'object-center';
+    if (src.includes('celebrations-1.jpg')) return 'object-[50%_20%]';
+    if (src.includes('WhatsApp_Image_2026-12-15_at_20.23.37_38d77657.jpeg')) return 'object-[50%_22%]';
+    if (src.includes('DSC_8259_ac3c65ac.JPG')) return 'object-[50%_38%]';
+    if (src.includes('NUR6-min_ed885655.jpg')) return 'object-[50%_38%]';
+    if (src.includes('CNS-0-2023-11-05-21-08-33_4d391f0f.jpg')) return 'object-[50%_38%]';
+    if (src.includes('DSC_7939_41f46587.JPG')) return 'object-[50%_52%]';
+    if (src.includes('DSC_7840_30106712.JPG')) return 'object-[50%_58%]';
+    return 'object-center';
+  };
+
   useEffect(() => {
-    const id = window.setInterval(() => {
+    if (slides.length <= 1) return;
+    const id = window.setTimeout(() => {
       setHeroSlideIdx((prev) => (prev + 1) % slides.length);
     }, 6000);
-    return () => window.clearInterval(id);
-  }, [slides.length]);
+    return () => window.clearTimeout(id);
+  }, [heroSlideIdx, slides.length]);
 
   useEffect(() => {
     let active = true;
@@ -328,7 +341,7 @@ export const HomeSummaryPage: React.FC = () => {
 
             {/* CENTER ZONE: Campus Showcase Slider with JECRC Chevrons + EuroKids Circular Badge */}
             <div className="lg:col-span-4 relative">
-              <div className="relative rounded-2xl overflow-hidden border-2 border-[var(--cns-primary)]/30 bg-[#ffffff] shadow-lg min-h-[290px] sm:min-h-[340px]">
+              <div className="relative w-full h-[310px] sm:h-[360px] lg:h-[372px] rounded-2xl overflow-hidden border-2 border-[var(--cns-primary)]/30 bg-[#141915] shadow-lg">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={`${activeSlide.src}-${safeSlideIdx}`}
@@ -336,19 +349,19 @@ export const HomeSummaryPage: React.FC = () => {
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0.35 }}
                     transition={{ duration: 0.35 }}
-                    className="w-full h-full lg:absolute lg:inset-0"
+                    className="absolute inset-0 w-full h-full"
                   >
                     <SafeImage
                       src={activeSlide.src}
                       alt={activeSlide.alt}
-                      className={`w-full h-full min-h-[290px] sm:min-h-[340px] object-cover ${
-                        safeSlideIdx === 0 ? 'object-top' : 'object-center'
-                      }`}
+                      className={`block w-full h-full object-cover ${getHeroObjectPositionClass(
+                        activeSlide.src
+                      )}`}
                     />
                   </motion.div>
                 </AnimatePresence>
 
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent pointer-events-none" />
 
                 <button
                   type="button"
@@ -356,7 +369,7 @@ export const HomeSummaryPage: React.FC = () => {
                     setHeroSlideIdx((prev) => (prev - 1 + slides.length) % slides.length)
                   }
                   aria-label="Previous campus slide"
-                  className="absolute left-2.5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-[#141915] flex items-center justify-center shadow transition-transform hover:scale-105"
+                  className="absolute left-2.5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-[#141915] flex items-center justify-center shadow transition-transform hover:scale-105"
                 >
                   <ChevronLeft className="w-5 h-5" />
                 </button>
@@ -364,15 +377,15 @@ export const HomeSummaryPage: React.FC = () => {
                   type="button"
                   onClick={() => setHeroSlideIdx((prev) => (prev + 1) % slides.length)}
                   aria-label="Next campus slide"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-[#141915] flex items-center justify-center shadow transition-transform hover:scale-105"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-[#141915] flex items-center justify-center shadow transition-transform hover:scale-105"
                 >
                   <ChevronRight className="w-5 h-5" />
                 </button>
 
-                <div className="absolute bottom-0 inset-x-0 p-4 text-white">
-                  <div className="flex items-center justify-between gap-2 mb-1">
-                    <span className="text-[11px] font-medium text-white/85 truncate">
-                      {activeSlide.caption}
+                <div className="absolute bottom-0 inset-x-0 z-10 p-4 text-white">
+                  <div className="flex items-center justify-between gap-2 mb-1.5">
+                    <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-black/50 backdrop-blur-xs text-[11px] font-semibold font-mono-tabular text-white/95 shrink-0">
+                      Campus Moments ({safeSlideIdx + 1} / {slides.length})
                     </span>
                     <div className="flex items-center gap-1 shrink-0" role="tablist" aria-label="Hero slide dots">
                       {slides.map((s, idx) => (
@@ -381,17 +394,17 @@ export const HomeSummaryPage: React.FC = () => {
                           type="button"
                           role="tab"
                           aria-selected={idx === safeSlideIdx}
-                          aria-label={`Slide ${idx + 1}`}
+                          aria-label={`Slide ${idx + 1} of ${slides.length}`}
                           onClick={() => setHeroSlideIdx(idx)}
                           className={`h-1.5 rounded-full transition-all ${
-                            idx === safeSlideIdx ? 'w-5 bg-[var(--cns-nav-bg)]' : 'w-1.5 bg-white/60'
+                            idx === safeSlideIdx ? 'w-4 bg-[var(--cns-nav-bg)]' : 'w-1.5 bg-white/60 hover:bg-white/85'
                           }`}
                         />
                       ))}
                     </div>
                   </div>
                   <p className="font-display text-sm sm:text-base font-bold leading-snug line-clamp-2">
-                    {activeSlide.alt}
+                    {activeSlide.caption || activeSlide.alt}
                   </p>
                 </div>
               </div>
