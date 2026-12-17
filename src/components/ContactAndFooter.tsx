@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { ArrowLeft, ExternalLink, Mail, MapPin, Phone, X } from 'lucide-react';
 import { PageRoute, useSchoolApp } from '../context/ThemeContext';
 import { SAMNVYA_FOOTER, SCHOOL_IDENTITY } from '../data/schoolData';
-import { HeritageCrestMark } from './PreschoolMotifs';
 
 const LEGACY_TO_PAGE: Record<string, PageRoute> = {
   'index_in.php': 'home',
@@ -313,14 +312,13 @@ export const ContactAndFooter: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-white/15">
             {/* Column 1: School Identity & Campus Address */}
             <div className="lg:col-span-4 space-y-4">
-              <div className="flex items-center gap-3">
-                <HeritageCrestMark className="w-11 h-11 shrink-0" />
-                <div>
-                  <p className="font-display text-xl font-bold tracking-wide">
-                    {SCHOOL_IDENTITY.name}
-                  </p>
-                  <p className="text-xs italic text-white/80">{SCHOOL_IDENTITY.campusSubtitle}</p>
-                </div>
+              <div>
+                <p className="font-display text-xl font-bold tracking-wide">
+                  {SCHOOL_IDENTITY.name}
+                </p>
+                <p className="text-xs italic text-white/80 mt-0.5">
+                  {SCHOOL_IDENTITY.campusSubtitle}
+                </p>
               </div>
               <p className="text-xs text-white/85 leading-relaxed">
                 {SCHOOL_IDENTITY.addressPrimary}

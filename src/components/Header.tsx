@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Lock, Menu, Palette, Pause, Phone, Play, X } from 'lucide-react';
 import { PageRoute, SCHOOL_THEMES, useSchoolApp } from '../context/ThemeContext';
 import { SCHOOL_IDENTITY } from '../data/schoolData';
-import { HeritageCrestMark } from './PreschoolMotifs';
 
 interface NavDropdownItem {
   label: string;
@@ -105,9 +104,8 @@ export const Header: React.FC = () => {
           <button
             type="button"
             onClick={() => handleGo('home')}
-            className="lg:hidden flex items-center gap-2 text-left min-w-0"
+            className="lg:hidden flex items-center text-left min-w-0"
           >
-            <HeritageCrestMark className="w-7 h-7 shrink-0" />
             <div className="min-w-0">
               <span className="block font-display text-sm sm:text-base font-bold uppercase tracking-wide truncate">
                 {SCHOOL_IDENTITY.name}
@@ -298,7 +296,7 @@ export const Header: React.FC = () => {
             </button>
           </nav>
 
-          {/* CENTER JECRC-STYLE OVERLAPPING SCHOOL CREST DISPLAY */}
+          {/* CENTER JECRC-STYLE OVERLAPPING SCHOOL NAME CREST DISPLAY */}
           <div className="relative flex justify-center w-[280px] xl:w-[325px] h-14 z-50">
             <button
               type="button"
@@ -306,21 +304,16 @@ export const Header: React.FC = () => {
               aria-label="Campus Nursery School — University of Rajasthan Campus, Jaipur"
               className="group relative -mt-8 top-0 w-full focus-visible:outline-2 focus-visible:outline-[var(--cns-primary)] cns-crest-shadow"
             >
-              <div className="cns-crest-shield bg-[#ffffff] border-x border-b border-[var(--cns-border)] px-4 pt-2.5 pb-4 rounded-b-2xl flex items-center justify-center gap-3 relative">
-                <div className="w-10 h-10 rounded-full cns-theme-transition bg-[var(--cns-primary)] flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition-transform">
-                  <HeritageCrestMark className="w-8 h-8" />
-                </div>
-                <div className="text-left min-w-0">
-                  <span className="block font-display text-base xl:text-[17px] font-bold tracking-tight uppercase text-[var(--cns-primary)] leading-none whitespace-nowrap">
-                    Campus Nursery
-                  </span>
-                  <span className="block font-display text-xs xl:text-[13px] font-bold tracking-wider uppercase text-[#141915] leading-tight mt-0.5 whitespace-nowrap">
-                    School · Jaipur
-                  </span>
-                  <span className="block text-[10px] font-medium text-[#5e5e5e] leading-tight mt-0.5 whitespace-nowrap">
-                    University of Rajasthan · Est. 1964
-                  </span>
-                </div>
+              <div className="cns-crest-shield bg-[#ffffff] border-x border-b border-[var(--cns-border)] px-5 pt-3 pb-4 rounded-b-2xl flex flex-col items-center justify-center text-center relative">
+                <span className="block font-display text-base xl:text-[17px] font-bold tracking-tight uppercase text-[var(--cns-primary)] leading-tight whitespace-nowrap">
+                  Campus Nursery School
+                </span>
+                <span className="block text-[11px] font-semibold text-[#141915] leading-tight mt-0.5 whitespace-nowrap">
+                  University of Rajasthan, Jaipur
+                </span>
+                <span className="block text-[10px] font-medium text-[#5e5e5e] leading-tight mt-0.5 whitespace-nowrap">
+                  Est. 1964 · 60th Diamond Jubilee
+                </span>
               </div>
             </button>
           </div>
