@@ -1,0 +1,292 @@
+{
+  "_guide": "Upload new photos into assets/images/<category>/ on your server and update the file paths below. Changes take effect immediately without editing React code or rebuilding.",
+  "heroSlides": [
+    {
+      "src": "./assets/images/hero/annual-function-leadership.jpg",
+      "alt": "Campus Nursery School Annual Function felicitation with school leadership and guests on stage",
+      "caption": "Annual Function & 60th Diamond Jubilee (2024–2025) · index_in.php"
+    },
+    {
+      "src": "./assets/images/hero/campus-building-collage.jpg",
+      "alt": "Campus Nursery School building exterior, jungle gym, and swings at University of Rajasthan Campus",
+      "caption": "School Building, Jungle Gym & Outdoor Swings · infrastructure.php"
+    },
+    {
+      "src": "./assets/images/hero/outdoor-hula-hoops.jpg",
+      "alt": "Children playing with hula hoops on the lush green Campus Nursery School lawn with swings and slides",
+      "caption": "Open Green Lawn & Outdoor Play Area · gallery.php"
+    }
+  ],
+  "birthdayCard": {
+    "src": "./assets/images/hero/birthday-playgroup.jpg",
+    "alt": "Play Group (Phulwari) children standing beside a colourful rangoli in the school hall"
+  },
+  "campusInfrastructure": {
+    "buildingCollage": {
+      "src": "./assets/images/campus/campus-building-collage.jpg",
+      "alt": "Campus Nursery School stone building and outdoor jungle gym and swings"
+    },
+    "outdoorLawn": {
+      "src": "./assets/images/campus/outdoor-hula-hoops.jpg",
+      "alt": "Children engaged in outdoor physical play with hula hoops on the school lawn"
+    },
+    "plantation": {
+      "src": "./assets/images/campus/plantation-garden.jpg",
+      "alt": "Children standing beside potted saplings during a campus plantation activity"
+    },
+    "natureObservation": {
+      "src": "./assets/images/campus/magnifying-nature.jpg",
+      "alt": "Children exploring plants and soil on the campus lawn using magnifying glasses"
+    }
+  },
+  "classes": {
+    "playgroup": {
+      "photos": [
+        {
+          "src": "./assets/images/classes/class-playgroup.jpg",
+          "alt": "Play Group (Phulwari) children standing beside a colourful rangoli in the school hall",
+          "caption": "Play Group (Phulwari) Classroom & Activity Space"
+        }
+      ]
+    },
+    "nursery": {
+      "photos": [
+        {
+          "src": "./assets/images/classes/class-nursery.jpg",
+          "alt": "Nursery children sorting colourful balls into baskets during pre-arithmetic activity",
+          "caption": "Nursery Pre-Arithmetic & Motor Readiness"
+        }
+      ]
+    },
+    "kg": {
+      "photos": [
+        {
+          "src": "./assets/images/classes/class-kg.jpg",
+          "alt": "KG students floating origami paper boats in the campus splash pool",
+          "caption": "KG Active Learning & Splash Pool Activity"
+        }
+      ]
+    },
+    "prep": {
+      "photos": [
+        {
+          "src": "./assets/images/classes/class-prep.jpg",
+          "alt": "Prep students displaying craft sketchbooks in a spacious well-ventilated classroom",
+          "caption": "Prep Classroom Readiness & Craft Work"
+        }
+      ]
+    }
+  },
+  "gallery": {
+    "celebrations": {
+      "photos": [
+        {
+          "src": "./assets/images/gallery/celebrations-1.jpg",
+          "alt": "Children performing on stage in blue costumes during the Annual Function",
+          "caption": "Annual Function Stage Performance"
+        },
+        {
+          "src": "./assets/images/gallery/celebrations-2.jpg",
+          "alt": "Students dancing in colourful outfits at the school Annual Function",
+          "caption": "Cultural Group Showcase"
+        },
+        {
+          "src": "./assets/images/gallery/celebrations-3.jpg",
+          "alt": "Children dressed in traditional attire celebrating Janmashtami inside the Campus Nursery School hall",
+          "caption": "Janmashtami Celebration in School Hall"
+        }
+      ]
+    },
+    "active-learning": {
+      "photos": [
+        {
+          "src": "./assets/images/gallery/active-1.jpg",
+          "alt": "Young child holding colourful pink and green sorting baskets in the classroom",
+          "caption": "Sorting & Motor Readiness Activity"
+        },
+        {
+          "src": "./assets/images/gallery/active-2.jpg",
+          "alt": "Children colouring thick-line alphabet worksheets with soft crayons at red tables",
+          "caption": "Thick Soft Colour & Alphabet Practice"
+        },
+        {
+          "src": "./assets/images/gallery/active-3-hula-hoops.jpg",
+          "alt": "Children playing with hula hoops on the green playground lawn",
+          "caption": "Outdoor Lawn & Movement Games"
+        }
+      ]
+    },
+    "visits": {
+      "photos": [
+        {
+          "src": "./assets/images/gallery/visits-1.jpg",
+          "alt": "Children standing beside a red Jaipur Fire Service engine during a safety visit",
+          "caption": "Jaipur Fire Service Engine Visit"
+        },
+        {
+          "src": "./assets/images/gallery/visits-2.jpg",
+          "alt": "Fire safety officer showing protective gear to children and teachers",
+          "caption": "Fire Safety Gear Demonstration"
+        },
+        {
+          "src": "./assets/images/gallery/visits-3.jpg",
+          "alt": "Children seated on mats observing a 108 Ambulance demonstration on school grounds",
+          "caption": "108 Emergency Ambulance Orientation"
+        }
+      ]
+    }
+  },
+  "messages": {
+    "vc": {
+      "src": "./assets/images/messages/vc-letter-2026.jpg",
+      "letterScanSrc": "./assets/images/messages/vc-letter-2026.jpg",
+      "alt": "Official signed message letter from Prof. (Dr.) Bhagwati Prasad Saraswat"
+    },
+    "president": {
+      "src": "./assets/images/messages/president-ranju-mehta.jpg",
+      "alt": "Mrs. Ranju Mehta, President, Campus School Society"
+    },
+    "director": {
+      "src": "./assets/images/messages/director-parul-mittal.jpg",
+      "alt": "Dr. Parul Mittal, Director, Campus Nursery School"
+    }
+  },
+  "staff": {
+    "parul-mittal": {
+      "src": "./assets/images/staff/staff-parul-mittal.jpg",
+      "alt": "Dr. Parul Mittal"
+    },
+    "pooja-sharma": {
+      "src": "./assets/images/staff/staff-pooja-sharma.jpg",
+      "alt": "Mrs. Pooja Sharma"
+    },
+    "shabana-khan": {
+      "src": "./assets/images/staff/staff-shabana-khan.jpg",
+      "alt": "Mrs. Shabana Zafar Khan"
+    },
+    "pooja-charan": {
+      "src": "./assets/images/staff/staff-pooja-charan.jpg",
+      "alt": "Mrs. Pooja Charan"
+    },
+    "archna-tiwari": {
+      "src": "./assets/images/staff/staff-archna-tiwari.jpg",
+      "alt": "Mrs. Archna Tiwari"
+    },
+    "pratibha-dhakad": {
+      "src": "./assets/images/staff/staff-pratibha-dhakad.jpg",
+      "alt": "Mrs. Pratibha Dhakad"
+    },
+    "priya-daga": {
+      "src": "./assets/images/staff/staff-priya-daga.jpg",
+      "alt": "Mrs. Priya Daga"
+    },
+    "ramji-lal-sharma": {
+      "src": "",
+      "alt": "Mr. Ramji Lal Sharma"
+    }
+  },
+  "council": {
+    "alpana-kateja": {
+      "src": "./assets/images/council/council-alpana-kateja.jpg",
+      "alt": "Prof. Alpana Kateja"
+    },
+    "gj-unnithan": {
+      "src": "./assets/images/council/council-gj-unnithan.jpg",
+      "alt": "Mrs. G. J. Unnithan"
+    },
+    "ranju-mehta": {
+      "src": "./assets/images/council/council-ranju-mehta.jpg",
+      "alt": "Mrs. Ranju Mehta"
+    },
+    "rajesh-sharma": {
+      "src": "./assets/images/council/council-rajesh-sharma.jpg",
+      "alt": "Dr. Rajesh K. Sharma"
+    },
+    "darshan-narang": {
+      "src": "./assets/images/council/council-darshan-narang.jpg",
+      "alt": "Dr. Darshan Kaur Narang"
+    },
+    "girish-goyal": {
+      "src": "./assets/images/council/council-girish-goyal.jpg",
+      "alt": "Dr. Girish Goyal"
+    },
+    "parul-mittal": {
+      "src": "./assets/images/council/council-parul-mittal.jpg",
+      "alt": "Dr. Parul Mittal"
+    },
+    "hc-bhartiya": {
+      "src": "./assets/images/council/council-hc-bhartiya.jpg",
+      "alt": "Prof. H. C. Bhartiya"
+    },
+    "kl-kamal": {
+      "src": "./assets/images/council/council-kl-kamal.jpg",
+      "alt": "Prof. K. L. Kamal"
+    },
+    "sk-pokharna": {
+      "src": "./assets/images/council/council-sk-pokharna.jpg",
+      "alt": "Mr. S. K. Pokharna"
+    },
+    "pj-john": {
+      "src": "./assets/images/council/council-pj-john.jpg",
+      "alt": "Prof. P. J. John"
+    },
+    "deepak-mahan": {
+      "src": "./assets/images/council/council-deepak-mahan.jpg",
+      "alt": "Mr. Deepak Mahan"
+    },
+    "shailendra-gupta": {
+      "src": "./assets/images/council/council-shailendra-gupta.jpg",
+      "alt": "Prof. Shailendra K. Gupta"
+    },
+    "pooja-sharma": {
+      "src": "./assets/images/council/council-pooja-sharma.jpg",
+      "alt": "Mrs. Pooja Sharma"
+    },
+    "teachers-rep-slot": {
+      "src": "",
+      "alt": "Teachers' Representative Slot"
+    },
+    "parents-rep-1": {
+      "src": "",
+      "alt": "Parents' Representative Slot 1"
+    },
+    "parents-rep-2": {
+      "src": "",
+      "alt": "Parents' Representative Slot 2"
+    },
+    "parents-rep-3": {
+      "src": "",
+      "alt": "Parents' Representative Slot 3"
+    },
+    "parents-rep-4": {
+      "src": "",
+      "alt": "Parents' Representative Slot 4"
+    }
+  },
+  "voices": {
+    "agroneel-mandal": {
+      "src": "./assets/images/voices/alumni-agroneel-mandal.jpg",
+      "alt": "Agroneel Mandal"
+    },
+    "parangat-mittal": {
+      "src": "./assets/images/voices/alumni-parangat-mittal.jpg",
+      "alt": "Parangat Mittal"
+    },
+    "vidushi": {
+      "src": "./assets/images/voices/alumni-vidushi.jpg",
+      "alt": "Vidushi"
+    },
+    "aditi-singh": {
+      "src": "./assets/images/voices/alumni-aditi-singh.jpg",
+      "alt": "Aditi Singh"
+    },
+    "s-parimala": {
+      "src": "./assets/images/voices/parent-s-parimala.jpg",
+      "alt": "S Parimala IPS"
+    },
+    "rohit-jhalani": {
+      "src": "./assets/images/voices/parent-rohit-jhalani.jpg",
+      "alt": "Rohit Jhalani"
+    }
+  }
+}
