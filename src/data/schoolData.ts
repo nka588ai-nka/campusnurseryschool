@@ -505,12 +505,11 @@ export const INFRASTRUCTURE_DETAILS = {
 
 export const FACULTY_AND_STAFF: FacultyMember[] = [
   {
-    id: 'parul-mittal',
+    id: 'ritu-dak',
     role: 'Director',
-    name: 'Dr. Parul Mittal',
-    qualifications:
-      'Ph.D. (Nutrition), UGC-NET, ICAR-NET, M.Sc. (Food & Nutrition), B.Sc. (Home Sc.) Gold Medalist from Delhi University, B.Ed.',
-    photoSrc: './assets/images/staff/staff-parul-mittal.jpg',
+    name: 'Dr. Ritu Dak',
+    qualifications: 'Director, Campus Nursery School',
+    photoSrc: '/assets/aistudio/desk_b9b220c9.png',
   },
   {
     id: 'pooja-sharma',
@@ -606,10 +605,10 @@ export const GOVERNING_COUNCIL: CouncilMember[] = [
     photoSrc: './assets/images/council/council-girish-goyal.jpg',
   },
   {
-    id: 'parul-mittal',
+    id: 'ritu-dak',
     role: 'Joint Secretary & Director',
-    name: 'Dr. Parul Mittal',
-    photoSrc: './assets/images/council/council-parul-mittal.jpg',
+    name: 'Dr. Ritu Dak',
+    photoSrc: '/assets/aistudio/desk_b9b220c9.png',
   },
   {
     id: 'hc-bhartiya',
@@ -823,20 +822,18 @@ export const LEADERSHIP_MESSAGES: LeadershipMessage[] = [
   {
     id: 'director',
     roleTab: "Director's Message",
-    author: 'Dr. Parul Mittal',
+    author: 'Dr. Ritu Dak',
     designation: 'Director, Campus Nursery School',
-    photoSrc: './assets/images/messages/director-parul-mittal.jpg',
-    letterTitle: 'Welcome to Campus Nursery School...',
-    quote:
-      'True early learning gives children a caring personal world rather than just routine lessons.',
-    quoteAuthor: 'Inspired by Rabindranath Tagore',
+    photoSrc: '/assets/aistudio/desk_b9b220c9.png',
+    letterTitle: 'Three Cheers to Childhood!',
     paragraphs: [
-      'I warmly welcome you and your family to the Campus Nursery School community. Recognising parents as the first educators of every child, our team partners closely with families through mutual support and cooperation in a united, caring environment.',
-      'Through collaborative teaching and adaptability—demonstrated even during the transition to creative online engagement during the pandemic—our staff remains committed to helping children discover themselves and the world around them.',
+      'The world to be lived, celebrated and cherished. The greatest gift we can give our children is a happy childhood. At Campus Nursery School, we invite you to be a part of this wonderful journey, creating precious memories together.',
+      'Welcome Aboard!',
+      'Let us join hands to help children awaken their senses, and discover their potential under the vast blue sky, with their feet rooted in the soil.',
     ],
-    boldParagraphIndexes: [],
-    highlightPhrase: 'mutual support and cooperation',
-    signOffLines: ['Dr. Parul Mittal', 'Director', 'Campus Nursery School'],
+    boldParagraphIndexes: [1],
+    highlightPhrase: 'happy childhood',
+    signOffLines: ['Dr. Ritu Dak', 'Director', 'Campus Nursery School'],
   },
 ];
 

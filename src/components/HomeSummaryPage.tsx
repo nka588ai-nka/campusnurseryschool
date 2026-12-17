@@ -698,9 +698,14 @@ export const HomeSummaryPage: React.FC = () => {
                   </div>
                   <div className="space-y-2 text-xs sm:text-sm text-[#363d38] leading-relaxed">
                     <p className="font-semibold text-[var(--cns-primary)]">
-                      Welcome to the Campus Nursery School
+                      {director.letterTitle ?? 'Welcome to the Campus Nursery School'}
                     </p>
                     <p className="text-justify">{director.paragraphs[0]}</p>
+                    {director.paragraphs[2] && (
+                      <p className="text-justify font-medium text-[#141915]">
+                        {director.paragraphs[2]}
+                      </p>
+                    )}
                   </div>
                 </div>
               </div>

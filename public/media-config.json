@@ -147,14 +147,14 @@
       "alt": "Mrs. Ranju Mehta, President, Campus School Society"
     },
     "director": {
-      "src": "./assets/images/messages/director-parul-mittal.jpg",
-      "alt": "Dr. Parul Mittal, Director, Campus Nursery School"
+      "src": "/assets/aistudio/desk_b9b220c9.png",
+      "alt": "Dr. Ritu Dak, Director, Campus Nursery School"
     }
   },
   "staff": {
-    "parul-mittal": {
-      "src": "./assets/images/staff/staff-parul-mittal.jpg",
-      "alt": "Dr. Parul Mittal"
+    "ritu-dak": {
+      "src": "/assets/aistudio/desk_b9b220c9.png",
+      "alt": "Dr. Ritu Dak"
     },
     "pooja-sharma": {
       "src": "./assets/images/staff/staff-pooja-sharma.jpg",
@@ -210,9 +210,9 @@
       "src": "./assets/images/council/council-girish-goyal.jpg",
       "alt": "Dr. Girish Goyal"
     },
-    "parul-mittal": {
-      "src": "./assets/images/council/council-parul-mittal.jpg",
-      "alt": "Dr. Parul Mittal"
+    "ritu-dak": {
+      "src": "/assets/aistudio/desk_b9b220c9.png",
+      "alt": "Dr. Ritu Dak"
     },
     "hc-bhartiya": {
       "src": "./assets/images/council/council-hc-bhartiya.jpg",
