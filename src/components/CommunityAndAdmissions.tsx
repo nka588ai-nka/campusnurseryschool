@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { ArrowLeft, FileCheck2, ShieldAlert } from 'lucide-react';
-import { useSchoolApp } from '../context/ThemeContext';
+import { ArrowLeft, ArrowRight, Check, FileCheck2, RotateCcw, ShieldAlert } from 'lucide-react';
+import { PageRoute, useSchoolApp } from '../context/ThemeContext';
 import { useMediaConfig } from '../config/mediaConfig';
 import {
   ADMISSION_AND_REFUND_POLICY,
@@ -9,6 +9,7 @@ import {
   GOVERNING_COUNCIL,
 } from '../data/schoolData';
 import { AboutSubNav } from './MessagesAndHeritage';
+import { StageEmblem } from './PreschoolMotifs';
 import { SafeImage } from './SafeImage';
 
 /**
@@ -25,6 +26,8 @@ export const CommunityAndAdmissions: React.FC = () => {
   const [dobInput, setDobInput] = useState<string>('2023-08-15');
   const [portalMode, setPortalMode] = useState<'signup' | 'signin' | 'forgot'>('signup');
   const [portalFeedback, setPortalFeedback] = useState<string | null>(null);
+  const [checkedSchoolDocs, setCheckedSchoolDocs] = useState<number[]>([]);
+  const [checkedPortalDocs, setCheckedPortalDocs] = useState<number[]>([]);
   const [signupForm, setSignupForm] = useState({
     studentName: '',
     email: '',
@@ -35,6 +38,13 @@ export const CommunityAndAdmissions: React.FC = () => {
   });
   const [signinForm, setSigninForm] = useState({ identifier: '', password: '' });
   const [forgotIdentifier, setForgotIdentifier] = useState('');
+
+  const toggleDocCheck = (index: number, listType: 'school' | 'portal') => {
+    const updater = listType === 'school' ? setCheckedSchoolDocs : setCheckedPortalDocs;
+    updater((prev) =>
+      prev.includes(index) ? prev.filter((item) => item !== index) : [...prev, index]
+    );
+  };
 
   const computeAgeOnCutoff = (dobStr: string) => {
     if (!dobStr) return null;
@@ -287,18 +297,36 @@ export const CommunityAndAdmissions: React.FC = () => {
                     Age as on 31st March, 2027: {ageResult.years} years, {ageResult.months} months
                   </p>
                   {ageResult.matchedClass ? (
-                    <div className="mt-2">
-                      <p className="font-display text-2xl font-bold text-[var(--cns-primary)]">
-                        Eligible for{' '}
-                        {ageResult.matchedClass.alternateTitle ?? ageResult.matchedClass.title}
-                      </p>
-                      <p className="text-sm text-[#363d38] mt-1">
-                        {ageResult.matchedClass.ageApril1}
-                      </p>
-                      <p className="text-xs font-mono-tabular text-[#5e5e5e] mt-2">
-                        Summer: {ageResult.matchedClass.summerTiming} · Winter:{' '}
-                        {ageResult.matchedClass.winterTiming}
-                      </p>
+                    <div className="mt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div className="flex items-start gap-3.5">
+                        <StageEmblem
+                          stage={ageResult.matchedClass.id}
+                          className="w-12 h-12 shrink-0 mt-0.5"
+                        />
+                        <div>
+                          <p className="font-display text-2xl font-bold text-[var(--cns-primary)]">
+                            Eligible for{' '}
+                            {ageResult.matchedClass.alternateTitle ?? ageResult.matchedClass.title}
+                          </p>
+                          <p className="text-sm text-[#363d38] mt-1">
+                            {ageResult.matchedClass.ageApril1}
+                          </p>
+                          <p className="text-xs font-mono-tabular text-[#5e5e5e] mt-1.5">
+                            Summer: {ageResult.matchedClass.summerTiming} · Winter:{' '}
+                            {ageResult.matchedClass.winterTiming}
+                          </p>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          navigateTo(`classes-${ageResult.matchedClass!.id}` as PageRoute)
+                        }
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[var(--cns-primary)] hover:bg-[var(--cns-primary-dark)] rounded-lg transition-colors whitespace-nowrap shrink-0 self-start"
+                      >
+                        Explore Curriculum
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
                     </div>
                   ) : (
                     <div className="mt-2">
@@ -384,18 +412,68 @@ export const CommunityAndAdmissions: React.FC = () => {
                   <p className="mt-1.5 text-sm sm:text-base text-[#363d38] leading-relaxed text-justify">
                     {ADMISSION_AND_REFUND_POLICY.admissionWindow}
                   </p>
-                  <div className="mt-3 flex items-center gap-2 text-[var(--cns-primary)]">
-                    <FileCheck2 className="w-4 h-4 shrink-0" />
-                    <p className="text-sm font-semibold text-[#141915]">
-                      The following documents are required for new admission (duly attested by
-                      either of the parent):-
-                    </p>
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 text-[var(--cns-primary)]">
+                      <FileCheck2 className="w-4 h-4 shrink-0" />
+                      <p className="text-sm font-semibold text-[#141915]">
+                        Admission Document Checklist (duly attested by either parent)
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-2.5 text-xs font-mono-tabular text-[var(--cns-primary)] font-semibold">
+                      <span>
+                        {checkedSchoolDocs.length} /{' '}
+                        {ADMISSION_AND_REFUND_POLICY.schoolDocumentsChecklist.length} ready
+                      </span>
+                      {checkedSchoolDocs.length > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => setCheckedSchoolDocs([])}
+                          className="inline-flex items-center gap-1 text-[#5e5e5e] hover:text-[#141915] font-sans"
+                        >
+                          <RotateCcw className="w-3 h-3" />
+                          Reset
+                        </button>
+                      )}
+                    </div>
                   </div>
-                  <ul className="mt-2.5 pl-4 space-y-1.5 text-sm text-[#363d38]">
-                    {ADMISSION_AND_REFUND_POLICY.schoolDocumentsChecklist.map((doc) => (
-                      <li key={doc}>{doc}</li>
-                    ))}
-                  </ul>
+                  <div className="mt-2 h-1.5 w-full rounded-full bg-[var(--cns-surface-tint)] overflow-hidden">
+                    <div
+                      className="h-full bg-[var(--cns-primary)] transition-all duration-300"
+                      style={{
+                        width: `${(checkedSchoolDocs.length / ADMISSION_AND_REFUND_POLICY.schoolDocumentsChecklist.length) * 100}%`,
+                      }}
+                    />
+                  </div>
+                  <div className="mt-3 space-y-2">
+                    {ADMISSION_AND_REFUND_POLICY.schoolDocumentsChecklist.map((doc, idx) => {
+                      const isDone = checkedSchoolDocs.includes(idx);
+                      return (
+                        <button
+                          key={doc}
+                          type="button"
+                          onClick={() => toggleDocCheck(idx, 'school')}
+                          aria-pressed={isDone}
+                          className={`w-full text-left flex items-start gap-3 px-3.5 py-2.5 rounded-lg border text-sm transition-colors ${
+                            isDone
+                              ? 'bg-[var(--cns-surface-tint)] border-[var(--cns-primary)]/40 text-[#141915]'
+                              : 'bg-[#fcfcfc] border-[var(--cns-border)] text-[#363d38] hover:border-[var(--cns-primary)]/40'
+                          }`}
+                        >
+                          <span
+                            aria-hidden="true"
+                            className={`w-5 h-5 rounded flex items-center justify-center shrink-0 mt-0.5 border transition-colors ${
+                              isDone
+                                ? 'bg-[var(--cns-primary)] border-[var(--cns-primary)] text-white'
+                                : 'bg-white border-[var(--cns-border)]'
+                            }`}
+                          >
+                            {isDone && <Check className="w-3.5 h-3.5" />}
+                          </span>
+                          <span className={isDone ? 'line-through text-[#5e5e5e]' : ''}>{doc}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
 
                 <div>
@@ -772,17 +850,68 @@ export const CommunityAndAdmissions: React.FC = () => {
                   </div>
 
                   <div>
-                    <h3 className="font-display text-lg font-bold text-[#141915]">
-                      Documents Required for Uploading
-                    </h3>
-                    <p className="text-xs text-[#5e5e5e] mt-0.5 mb-2.5">
-                      Please keep the following documents ready for uploading on /cns/:
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h3 className="font-display text-lg font-bold text-[#141915]">
+                        Documents Required for Uploading
+                      </h3>
+                      <div className="flex items-center gap-2.5 text-xs font-mono-tabular text-[var(--cns-primary)] font-semibold">
+                        <span>
+                          {checkedPortalDocs.length} /{' '}
+                          {ADMISSION_AND_REFUND_POLICY.portalDocumentsChecklist.length} ready
+                        </span>
+                        {checkedPortalDocs.length > 0 && (
+                          <button
+                            type="button"
+                            onClick={() => setCheckedPortalDocs([])}
+                            className="inline-flex items-center gap-1 text-[#5e5e5e] hover:text-[#141915] font-sans"
+                          >
+                            <RotateCcw className="w-3 h-3" />
+                            Reset
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                    <p className="text-xs text-[#5e5e5e] mt-0.5 mb-2">
+                      Tap each document to check readiness before uploading on /cns/:
                     </p>
-                    <ul className="space-y-1.5 text-sm text-[#363d38]">
-                      {ADMISSION_AND_REFUND_POLICY.portalDocumentsChecklist.map((doc) => (
-                        <li key={doc}>{doc}</li>
-                      ))}
-                    </ul>
+                    <div className="mb-3 h-1.5 w-full rounded-full bg-[var(--cns-surface-tint)] overflow-hidden">
+                      <div
+                        className="h-full bg-[var(--cns-primary)] transition-all duration-300"
+                        style={{
+                          width: `${(checkedPortalDocs.length / ADMISSION_AND_REFUND_POLICY.portalDocumentsChecklist.length) * 100}%`,
+                        }}
+                      />
+                    </div>
+                    <div className="space-y-1.5">
+                      {ADMISSION_AND_REFUND_POLICY.portalDocumentsChecklist.map((doc, idx) => {
+                        const isDone = checkedPortalDocs.includes(idx);
+                        return (
+                          <button
+                            key={doc}
+                            type="button"
+                            onClick={() => toggleDocCheck(idx, 'portal')}
+                            aria-pressed={isDone}
+                            className={`w-full text-left flex items-start gap-2.5 px-3 py-2 rounded-lg border text-sm transition-colors ${
+                              isDone
+                                ? 'bg-[var(--cns-surface-tint)] border-[var(--cns-primary)]/40 text-[#141915]'
+                                : 'bg-[#fcfcfc] border-[var(--cns-border)] text-[#363d38] hover:border-[var(--cns-primary)]/40'
+                            }`}
+                          >
+                            <span
+                              aria-hidden="true"
+                              className={`w-4 h-4 rounded flex items-center justify-center shrink-0 mt-0.5 border transition-colors ${
+                                isDone
+                                  ? 'bg-[var(--cns-primary)] border-[var(--cns-primary)] text-white'
+                                  : 'bg-white border-[var(--cns-border)]'
+                              }`}
+                            >
+                              {isDone && <Check className="w-3 h-3" />}
+                            </span>
+                            <span className={isDone ? 'line-through text-[#5e5e5e]' : ''}>{doc}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
                 </div>
               </div>

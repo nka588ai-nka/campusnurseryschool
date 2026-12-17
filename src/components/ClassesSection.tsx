@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
-import { ArrowLeft, Check, Clock } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Clock } from 'lucide-react';
+import { motion } from 'motion/react';
 import { PageRoute, useSchoolApp } from '../context/ThemeContext';
 import { useMediaConfig } from '../config/mediaConfig';
 import { CLASS_PROGRAMS, ClassProgram } from '../data/schoolData';
+import { StageEmblem } from './PreschoolMotifs';
 import { SafeImage } from './SafeImage';
 
 const CLASS_TO_ROUTE: Record<ClassProgram['id'], PageRoute> = {
@@ -30,7 +32,13 @@ export const ClassesSection: React.FC = () => {
   const [selectedPhotoIdx, setSelectedPhotoIdx] = useState(0);
 
   const activeId: ClassProgram['id'] = ROUTE_TO_CLASS[currentPage] ?? 'playgroup';
-  const activeClass = CLASS_PROGRAMS.find((c) => c.id === activeId) ?? CLASS_PROGRAMS[0];
+  const activeIndex = CLASS_PROGRAMS.findIndex((c) => c.id === activeId);
+  const resolvedIndex = activeIndex >= 0 ? activeIndex : 0;
+  const activeClass = CLASS_PROGRAMS[resolvedIndex];
+  const prevClass = resolvedIndex > 0 ? CLASS_PROGRAMS[resolvedIndex - 1] : null;
+  const nextClass =
+    resolvedIndex < CLASS_PROGRAMS.length - 1 ? CLASS_PROGRAMS[resolvedIndex + 1] : null;
+
   const configuredPhotos = media.classes[activeId]?.photos;
   const photos =
     configuredPhotos && configuredPhotos.length > 0
@@ -88,7 +96,13 @@ export const ClassesSection: React.FC = () => {
         </div>
 
         {/* Active Class Card */}
-        <div className="rounded-2xl border border-[var(--cns-border)] bg-[#ffffff] overflow-hidden shadow-sm">
+        <motion.div
+          key={activeId}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.25 }}
+          className="rounded-2xl border border-[var(--cns-border)] bg-[#ffffff] overflow-hidden shadow-sm"
+        >
           <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
             {/* Image Column */}
             <div className="lg:col-span-5 flex flex-col bg-[#f4f7f5]">
@@ -140,21 +154,35 @@ export const ClassesSection: React.FC = () => {
 
             {/* Content Column */}
             <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 space-y-6">
-              {/* Timings */}
-              <div className="flex flex-wrap items-center gap-x-8 gap-y-3 pb-5 border-b border-[var(--cns-border)] text-sm">
-                <div className="flex items-center gap-2 text-[#141915]">
-                  <Clock className="w-4 h-4 text-[var(--cns-primary)]" />
-                  <span>
-                    <strong>Summer:</strong>{' '}
-                    <span className="font-mono-tabular">{activeClass.summerTiming}</span>
-                  </span>
+              {/* Stage Header with Custom Motif & Timings */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[var(--cns-border)]">
+                <div className="flex items-center gap-3.5">
+                  <StageEmblem stage={activeId} className="w-12 h-12 shrink-0" />
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wide text-[var(--cns-primary)]">
+                      Stage {String(resolvedIndex + 1).padStart(2, '0')} of 04
+                    </p>
+                    <h3 className="font-display text-xl font-bold text-[#141915]">
+                      {activeClass.alternateTitle ?? activeClass.title}
+                    </h3>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2 text-[#141915]">
-                  <Clock className="w-4 h-4 text-[var(--cns-accent-deep)]" />
-                  <span>
-                    <strong>Winter:</strong>{' '}
-                    <span className="font-mono-tabular">{activeClass.winterTiming}</span>
-                  </span>
+
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm">
+                  <div className="flex items-center gap-1.5 text-[#141915]">
+                    <Clock className="w-4 h-4 text-[var(--cns-primary)]" />
+                    <span>
+                      <strong>Summer:</strong>{' '}
+                      <span className="font-mono-tabular">{activeClass.summerTiming}</span>
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-1.5 text-[#141915]">
+                    <Clock className="w-4 h-4 text-[var(--cns-accent-deep)]" />
+                    <span>
+                      <strong>Winter:</strong>{' '}
+                      <span className="font-mono-tabular">{activeClass.winterTiming}</span>
+                    </span>
+                  </div>
                 </div>
               </div>
 
@@ -197,21 +225,46 @@ export const ClassesSection: React.FC = () => {
                 )}
               </div>
 
-              <div className="pt-4 border-t border-[var(--cns-border)] flex flex-wrap items-center justify-between gap-3">
-                <p className="text-xs text-[#5e5e5e]">
-                  No exams · Regular assessment · Four-tier age progression
-                </p>
+              <div className="pt-5 border-t border-[var(--cns-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="flex flex-wrap items-center gap-3">
+                  {prevClass && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedPhotoIdx(0);
+                        navigateTo(CLASS_TO_ROUTE[prevClass.id]);
+                      }}
+                      className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-[#363d38] hover:text-[var(--cns-primary)] bg-[var(--cns-surface-tint)] border border-[var(--cns-border)] rounded-lg transition-colors"
+                    >
+                      <ArrowLeft className="w-3.5 h-3.5" />
+                      {prevClass.title}
+                    </button>
+                  )}
+                  {nextClass && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedPhotoIdx(0);
+                        navigateTo(CLASS_TO_ROUTE[nextClass.id]);
+                      }}
+                      className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-[#363d38] hover:text-[var(--cns-primary)] bg-[var(--cns-surface-tint)] border border-[var(--cns-border)] rounded-lg transition-colors"
+                    >
+                      Next: {nextClass.title}
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                </div>
                 <button
                   type="button"
                   onClick={() => navigateTo('admission')}
-                  className="px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-[var(--cns-primary)] hover:bg-[var(--cns-primary-dark)] rounded-lg transition-colors"
+                  className="px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-[var(--cns-primary)] hover:bg-[var(--cns-primary-dark)] rounded-lg transition-colors self-start sm:self-auto"
                 >
                   Check Eligibility &amp; Apply
                 </button>
               </div>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

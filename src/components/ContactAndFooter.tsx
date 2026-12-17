@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowLeft, ExternalLink, Mail, MapPin, Phone, X } from 'lucide-react';
 import { PageRoute, useSchoolApp } from '../context/ThemeContext';
 import { SAMNVYA_FOOTER, SCHOOL_IDENTITY } from '../data/schoolData';
+import { HeritageCrestMark } from './PreschoolMotifs';
 
 const LEGACY_TO_PAGE: Record<string, PageRoute> = {
   'index_in.php': 'home',
@@ -306,96 +307,170 @@ export const ContactAndFooter: React.FC = () => {
         </section>
       )}
 
-      {/* INSTITUTIONAL FOOTER */}
-      <footer className="bg-[#ffffff] text-[#141915] border-t-2 border-[var(--cns-primary)]/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-          <div className="pb-8 border-b border-black/10 space-y-6">
-            <div className="text-center max-w-3xl mx-auto space-y-1.5">
-              <p className="font-display text-xl font-bold text-[var(--cns-primary)]">
-                {SCHOOL_IDENTITY.name}
+      {/* INSTITUTIONAL FOOTER — EuroKids-inspired Deep Theme-Colored 4-Column Layout */}
+      <footer className="cns-theme-transition bg-[var(--cns-primary-dark)] text-white border-t-4 border-[var(--cns-nav-bg)]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-white/15">
+            {/* Column 1: School Identity & Campus Address */}
+            <div className="lg:col-span-4 space-y-4">
+              <div className="flex items-center gap-3">
+                <HeritageCrestMark className="w-11 h-11 shrink-0" />
+                <div>
+                  <p className="font-display text-xl font-bold tracking-wide">
+                    {SCHOOL_IDENTITY.name}
+                  </p>
+                  <p className="text-xs italic text-white/80">{SCHOOL_IDENTITY.campusSubtitle}</p>
+                </div>
+              </div>
+              <p className="text-xs text-white/85 leading-relaxed">
+                {SCHOOL_IDENTITY.addressPrimary}
               </p>
-              <p className="text-sm text-[#363d38] leading-relaxed">
-                <strong>Address:</strong> {SCHOOL_IDENTITY.addressPrimary}
-              </p>
-              <p className="text-sm text-[#363d38]">
-                <strong>Email:</strong>{' '}
-                <a
-                  href={`mailto:${SCHOOL_IDENTITY.email}`}
-                  className="text-[var(--cns-uor-blue)] hover:underline"
-                >
-                  {SCHOOL_IDENTITY.email}
-                </a>
-                , <strong className="ml-1">Phone:</strong>{' '}
-                <span className="font-mono-tabular">{SCHOOL_IDENTITY.phones.join(', ')}</span>
-              </p>
-              <p className="text-sm pt-0.5">
+              <div className="space-y-1.5 text-xs text-white/90">
+                <p>
+                  <strong className="text-[var(--cns-nav-bg)]">Phone:</strong>{' '}
+                  <span className="font-mono-tabular">{SCHOOL_IDENTITY.phones.join(', ')}</span>
+                </p>
+                <p>
+                  <strong className="text-[var(--cns-nav-bg)]">Email:</strong>{' '}
+                  <a href={`mailto:${SCHOOL_IDENTITY.email}`} className="underline hover:text-[var(--cns-nav-bg)]">
+                    {SCHOOL_IDENTITY.email}
+                  </a>
+                </p>
+              </div>
+              <div>
                 <button
                   type="button"
                   onClick={() => navigateTo('contact')}
-                  className="font-semibold text-[var(--cns-primary)] underline underline-offset-4 hover:opacity-80"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors"
                 >
+                  <MapPin className="w-3.5 h-3.5 text-[var(--cns-nav-bg)]" />
                   Location Map (contact.php)
                 </button>
-              </p>
+              </div>
             </div>
 
-            <div className="pt-6 border-t border-black/10">
-              <p className="text-xs font-semibold text-[#5e5e5e] mb-3 text-center">
-                School Pages &amp; Sections
+            {/* Column 2: Quick Links */}
+            <div className="lg:col-span-3 space-y-3">
+              <p className="text-sm font-bold text-[var(--cns-nav-bg)] tracking-wide">
+                Quick Links
               </p>
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-2 text-sm">
-                {SCHOOL_IDENTITY.legacyRoutes.map((item) => {
-                  const targetPage = LEGACY_TO_PAGE[item.route] ?? 'home';
-                  return (
+              <ul className="space-y-2 text-xs text-white/85">
+                {[
+                  { label: 'Home Summary', page: 'home' as PageRoute },
+                  { label: 'Background (Est. 1964)', page: 'about-background' as PageRoute },
+                  { label: 'Vision & Mission', page: 'about-vision' as PageRoute },
+                  { label: 'Building & Infrastructure', page: 'about-infrastructure' as PageRoute },
+                  { label: 'Governing Council', page: 'about-management' as PageRoute },
+                  { label: 'Faculty & Staff', page: 'about-staff' as PageRoute },
+                  { label: 'Leadership Messages', page: 'messages' as PageRoute },
+                  { label: 'Contact Us', page: 'contact' as PageRoute },
+                ].map((link) => (
+                  <li key={link.page}>
                     <button
-                      key={item.route}
                       type="button"
-                      onClick={() => navigateTo(targetPage)}
-                      className="text-left text-[#363d38] hover:text-[var(--cns-primary)] hover:underline truncate"
+                      onClick={() => navigateTo(link.page)}
+                      className="text-left hover:text-[var(--cns-nav-bg)] hover:underline transition-colors"
                     >
-                      {item.label}{' '}
-                      <span className="text-xs font-mono-tabular text-[#5e5e5e]">({item.route})</span>
+                      {link.label}
                     </button>
-                  );
-                })}
-                <button
-                  type="button"
-                  onClick={() => navigateTo('portal-login')}
-                  className="text-left text-[#363d38] hover:text-[var(--cns-primary)] hover:underline truncate"
-                >
-                  Portal Login{' '}
-                  <span className="text-xs font-mono-tabular text-[#5e5e5e]">(/portal-login)</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => navigateTo('admin-media')}
-                  className="text-left text-[#363d38] hover:text-[var(--cns-primary)] hover:underline truncate"
-                >
-                  Admin Media{' '}
-                  <span className="text-xs font-mono-tabular text-[#5e5e5e]">(/admin/media)</span>
-                </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Column 3: Classes & Admissions */}
+            <div className="lg:col-span-3 space-y-3">
+              <p className="text-sm font-bold text-[var(--cns-nav-bg)] tracking-wide">
+                Classes &amp; Admissions
+              </p>
+              <ul className="space-y-2 text-xs text-white/85">
+                {[
+                  { label: 'Play Group (Phulwari)', page: 'classes-playgroup' as PageRoute },
+                  { label: 'Nursery (3+ to 4 yrs)', page: 'classes-nursery' as PageRoute },
+                  { label: 'KG (4+ to 5 yrs)', page: 'classes-kg' as PageRoute },
+                  { label: 'Prep (5+ to 6 yrs)', page: 'classes-prep' as PageRoute },
+                  { label: 'Admission & Refund Policy', page: 'admission' as PageRoute },
+                  { label: 'Application Portal (/cns/)', page: 'admission' as PageRoute },
+                  { label: 'Student / Parent / Exam Login', page: 'portal-login' as PageRoute },
+                  { label: 'Admin Media Manager', page: 'admin-media' as PageRoute },
+                ].map((link, idx) => (
+                  <li key={`${link.page}-${idx}`}>
+                    <button
+                      type="button"
+                      onClick={() => navigateTo(link.page)}
+                      className="text-left hover:text-[var(--cns-nav-bg)] hover:underline transition-colors"
+                    >
+                      {link.label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Column 4: Gallery & Reference Routes */}
+            <div className="lg:col-span-2 space-y-3">
+              <p className="text-sm font-bold text-[var(--cns-nav-bg)] tracking-wide">
+                Campus Life
+              </p>
+              <ul className="space-y-2 text-xs text-white/85">
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => navigateTo('photos')}
+                    className="text-left hover:text-[var(--cns-nav-bg)] hover:underline transition-colors"
+                  >
+                    Photo Gallery
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => navigateTo('photos')}
+                    className="text-left hover:text-[var(--cns-nav-bg)] hover:underline transition-colors"
+                  >
+                    Co-Curricular Activities
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => navigateTo('photos')}
+                    className="text-left hover:text-[var(--cns-nav-bg)] hover:underline transition-colors"
+                  >
+                    Alumni &amp; Parents Speak
+                  </button>
+                </li>
+              </ul>
+
+              <div className="pt-3 border-t border-white/15">
+                <p className="text-[11px] font-semibold text-white/70 mb-1.5">School Archives</p>
+                <div className="flex flex-wrap gap-x-2 gap-y-1 text-[11px] font-mono-tabular text-white/70">
+                  {SCHOOL_IDENTITY.legacyRoutes.slice(0, 6).map((item) => {
+                    const targetPage = LEGACY_TO_PAGE[item.route] ?? 'home';
+                    return (
+                      <button
+                        key={item.route}
+                        type="button"
+                        onClick={() => navigateTo(targetPage)}
+                        className="hover:text-white underline-offset-2 hover:underline"
+                      >
+                        {item.route}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
           </div>
 
-          <div className="pt-6 text-center space-y-2 text-xs text-[#5e5e5e]">
-            <div>
-              <button
-                type="button"
-                onClick={() => setTermsOpen(true)}
-                className="font-semibold text-[var(--cns-primary)] hover:underline"
-              >
-                Terms and Conditions / Privacy Policy ({SAMNVYA_FOOTER.termsRoute})
-              </button>
-            </div>
-
-            <div className="space-y-0.5">
-              <p className="font-semibold text-[#363d38]">{SAMNVYA_FOOTER.title}</p>
+          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/80">
+            <div className="text-center sm:text-left space-y-0.5">
+              <p className="font-semibold text-white">{SAMNVYA_FOOTER.title}</p>
               <p>
                 Email:{' '}
                 <a
                   href={`mailto:${SAMNVYA_FOOTER.email}`}
-                  className="text-[var(--cns-uor-blue)] hover:underline"
+                  className="text-[var(--cns-nav-bg)] hover:underline"
                 >
                   {SAMNVYA_FOOTER.email}
                 </a>
@@ -403,6 +478,14 @@ export const ContactAndFooter: React.FC = () => {
               </p>
               <p>{SAMNVYA_FOOTER.copyright}</p>
             </div>
+
+            <button
+              type="button"
+              onClick={() => setTermsOpen(true)}
+              className="font-semibold text-[var(--cns-nav-bg)] hover:underline shrink-0"
+            >
+              Terms and Conditions / Privacy Policy ({SAMNVYA_FOOTER.termsRoute})
+            </button>
           </div>
         </div>
       </footer>

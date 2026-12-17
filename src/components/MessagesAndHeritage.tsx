@@ -1,13 +1,16 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ArrowLeft,
   BookOpen,
+  ChevronLeft,
+  ChevronRight,
   FileText,
   Quote,
   ShieldCheck,
   Sparkles,
   Trees,
   X,
+  ZoomIn,
 } from 'lucide-react';
 import { PageRoute, useSchoolApp } from '../context/ThemeContext';
 import { useMediaConfig } from '../config/mediaConfig';
@@ -90,6 +93,32 @@ export const MessagesAndHeritage: React.FC = () => {
   const [showLetterScanModal, setShowLetterScanModal] = useState(false);
   const [galleryFilter, setGalleryFilter] = useState<'all' | 'celebrations' | 'active-learning' | 'visits'>('all');
   const [photosSubTab, setPhotosSubTab] = useState<'gallery' | 'activities' | 'voices'>('gallery');
+  const [lightbox, setLightbox] = useState<{
+    photos: { src: string; alt: string; caption?: string }[];
+    index: number;
+    collectionTitle: string;
+  } | null>(null);
+
+  useEffect(() => {
+    if (!lightbox) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setLightbox(null);
+      } else if (e.key === 'ArrowLeft') {
+        setLightbox((prev) =>
+          prev
+            ? { ...prev, index: (prev.index - 1 + prev.photos.length) % prev.photos.length }
+            : null
+        );
+      } else if (e.key === 'ArrowRight') {
+        setLightbox((prev) =>
+          prev ? { ...prev, index: (prev.index + 1) % prev.photos.length } : null
+        );
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightbox]);
 
   const activeMessage =
     LEADERSHIP_MESSAGES.find((m) => m.id === activeMessageId) ?? LEADERSHIP_MESSAGES[0];
@@ -461,48 +490,72 @@ export const MessagesAndHeritage: React.FC = () => {
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
-            {[
-              {
-                img: media.campusInfrastructure.buildingCollage,
-                title: 'School Building, Jungle Gym & Swings',
-                icon: Trees,
-              },
-              {
-                img: media.campusInfrastructure.outdoorLawn,
-                title: 'Open Green Lawn & Outdoor Play Area',
-                icon: Sparkles,
-              },
-              {
-                img: media.campusInfrastructure.plantation,
-                title: 'Garden Plantation & Nature Care',
-                icon: Trees,
-              },
-              {
-                img: media.campusInfrastructure.natureObservation,
-                title: 'Nature Observation & Inquiry',
-                icon: BookOpen,
-              },
-            ].map((card) => {
-              const Icon = card.icon;
-              return (
-                <figure
-                  key={card.title}
-                  className="rounded-xl overflow-hidden border border-[var(--cns-border)] bg-[#ffffff] flex flex-col shadow-sm"
-                >
-                  <SafeImage
-                    src={card.img.src}
-                    alt={card.img.alt}
-                    className="w-full aspect-[4/3] object-cover"
-                  />
-                  <figcaption className="p-4 flex items-start gap-2.5">
-                    <Icon className="w-4 h-4 text-[var(--cns-primary)] shrink-0 mt-0.5" />
-                    <span className="text-sm font-semibold text-[#141915] leading-snug">
-                      {card.title}
-                    </span>
-                  </figcaption>
-                </figure>
-              );
-            })}
+            {(() => {
+              const infraCards = [
+                {
+                  img: media.campusInfrastructure.buildingCollage,
+                  title: 'School Building, Jungle Gym & Swings',
+                  icon: Trees,
+                },
+                {
+                  img: media.campusInfrastructure.outdoorLawn,
+                  title: 'Open Green Lawn & Outdoor Play Area',
+                  icon: Sparkles,
+                },
+                {
+                  img: media.campusInfrastructure.plantation,
+                  title: 'Garden Plantation & Nature Care',
+                  icon: Trees,
+                },
+                {
+                  img: media.campusInfrastructure.natureObservation,
+                  title: 'Nature Observation & Inquiry',
+                  icon: BookOpen,
+                },
+              ];
+              const infraPhotos = infraCards.map((c) => ({
+                src: c.img.src,
+                alt: c.img.alt,
+                caption: c.title,
+              }));
+              return infraCards.map((card, idx) => {
+                const Icon = card.icon;
+                return (
+                  <button
+                    key={card.title}
+                    type="button"
+                    onClick={() =>
+                      setLightbox({
+                        photos: infraPhotos,
+                        index: idx,
+                        collectionTitle: 'Building & Infrastructure',
+                      })
+                    }
+                    className="group text-left rounded-xl overflow-hidden border border-[var(--cns-border)] bg-[#ffffff] flex flex-col shadow-sm cns-lift-card focus:outline-2 focus:outline-[var(--cns-primary)]"
+                  >
+                    <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#f4f7f5]">
+                      <SafeImage
+                        src={card.img.src}
+                        alt={card.img.alt}
+                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="absolute top-2.5 right-2.5 w-8 h-8 rounded-lg bg-black/55 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                      >
+                        <ZoomIn className="w-4 h-4" />
+                      </span>
+                    </div>
+                    <div className="p-4 flex items-start gap-2.5">
+                      <Icon className="w-4 h-4 text-[var(--cns-primary)] shrink-0 mt-0.5" />
+                      <span className="text-sm font-semibold text-[#141915] leading-snug">
+                        {card.title}
+                      </span>
+                    </div>
+                  </button>
+                );
+              });
+            })()}
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -622,19 +675,35 @@ export const MessagesAndHeritage: React.FC = () => {
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     {col.photos.map((photo, idx) => (
-                      <figure
+                      <button
                         key={`${photo.src}-${idx}`}
-                        className="rounded-xl overflow-hidden border border-black/10 bg-[#fcfcfc] flex flex-col"
+                        type="button"
+                        onClick={() =>
+                          setLightbox({
+                            photos: col.photos,
+                            index: idx,
+                            collectionTitle: col.title,
+                          })
+                        }
+                        className="group text-left rounded-xl overflow-hidden border border-black/10 bg-[#fcfcfc] flex flex-col cns-lift-card focus:outline-2 focus:outline-[var(--cns-primary)]"
                       >
-                        <SafeImage
-                          src={photo.src}
-                          alt={photo.alt}
-                          className="w-full aspect-[4/3] object-cover"
-                        />
-                        <figcaption className="px-3.5 py-2.5 text-xs font-medium text-[#141915] text-center border-t border-black/10">
+                        <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#f4f7f5]">
+                          <SafeImage
+                            src={photo.src}
+                            alt={photo.alt}
+                            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                          />
+                          <span
+                            aria-hidden="true"
+                            className="absolute top-2.5 right-2.5 w-8 h-8 rounded-lg bg-black/55 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                          >
+                            <ZoomIn className="w-4 h-4" />
+                          </span>
+                        </div>
+                        <span className="w-full px-3.5 py-2.5 text-xs font-medium text-[#141915] text-center border-t border-black/10">
                           {photo.caption ?? photo.alt}
-                        </figcaption>
-                      </figure>
+                        </span>
+                      </button>
                     ))}
                   </div>
                 </article>
@@ -678,19 +747,38 @@ export const MessagesAndHeritage: React.FC = () => {
 
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         {displayPhotos.map((photo, idx) => (
-                          <figure
+                          <button
                             key={`${photo.src}-${idx}`}
-                            className="rounded-xl overflow-hidden border border-black/10 bg-[#fcfcfc] flex flex-col"
+                            type="button"
+                            onClick={() =>
+                              setLightbox({
+                                photos: displayPhotos,
+                                index: idx,
+                                collectionTitle:
+                                  folder.slug === 'gallery'
+                                    ? 'Latest Uploaded Gallery Photos'
+                                    : folder.label,
+                              })
+                            }
+                            className="group text-left rounded-xl overflow-hidden border border-black/10 bg-[#fcfcfc] flex flex-col cns-lift-card focus:outline-2 focus:outline-[var(--cns-primary)]"
                           >
-                            <SafeImage
-                              src={photo.src}
-                              alt={photo.alt}
-                              className="w-full aspect-[4/3] object-cover"
-                            />
-                            <figcaption className="px-3.5 py-2.5 text-xs font-medium text-[#141915] text-center border-t border-black/10">
+                            <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#f4f7f5]">
+                              <SafeImage
+                                src={photo.src}
+                                alt={photo.alt}
+                                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                              />
+                              <span
+                                aria-hidden="true"
+                                className="absolute top-2.5 right-2.5 w-8 h-8 rounded-lg bg-black/55 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                              >
+                                <ZoomIn className="w-4 h-4" />
+                              </span>
+                            </div>
+                            <span className="w-full px-3.5 py-2.5 text-xs font-medium text-[#141915] text-center border-t border-black/10">
                               {photo.caption ?? photo.alt}
-                            </figcaption>
-                          </figure>
+                            </span>
+                          </button>
                         ))}
                       </div>
                     </article>
@@ -781,6 +869,85 @@ export const MessagesAndHeritage: React.FC = () => {
           </div>
         )}
       </div>
+
+      {/* Full-Screen Photo Lightbox Modal */}
+      {lightbox && lightbox.photos[lightbox.index] && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${lightbox.collectionTitle} photo viewer`}
+          className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4"
+          onClick={() => setLightbox(null)}
+        >
+          <div
+            className="relative max-w-4xl w-full rounded-2xl bg-[#141915] border border-white/15 overflow-hidden shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-white/10 text-white">
+              <div className="min-w-0">
+                <p className="text-xs font-mono-tabular text-white/70">
+                  {lightbox.collectionTitle} · {lightbox.index + 1} / {lightbox.photos.length}
+                </p>
+                <p className="text-sm font-semibold text-white truncate">
+                  {lightbox.photos[lightbox.index].caption ?? lightbox.photos[lightbox.index].alt}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setLightbox(null)}
+                aria-label="Close photo viewer"
+                className="w-11 h-11 rounded-lg text-white/85 hover:text-white hover:bg-white/10 flex items-center justify-center shrink-0"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="relative bg-black flex items-center justify-center min-h-[300px] sm:min-h-[460px] max-h-[72vh]">
+              <SafeImage
+                src={lightbox.photos[lightbox.index].src}
+                alt={lightbox.photos[lightbox.index].alt}
+                className="max-h-[72vh] w-auto max-w-full object-contain"
+              />
+
+              {lightbox.photos.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    aria-label="Previous photo"
+                    onClick={() =>
+                      setLightbox((prev) =>
+                        prev
+                          ? {
+                              ...prev,
+                              index: (prev.index - 1 + prev.photos.length) % prev.photos.length,
+                            }
+                          : null
+                      )
+                    }
+                    className="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/60 hover:bg-black/80 text-white border border-white/20 flex items-center justify-center transition-colors"
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Next photo"
+                    onClick={() =>
+                      setLightbox((prev) =>
+                        prev
+                          ? { ...prev, index: (prev.index + 1) % prev.photos.length }
+                          : null
+                      )
+                    }
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/60 hover:bg-black/80 text-white border border-white/20 flex items-center justify-center transition-colors"
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };

@@ -55,6 +55,26 @@
     transition: background-color 600ms ease, border-color 600ms ease, color 400ms ease;
   }
 
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .cns-lift-card {
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms ease, box-shadow 200ms ease;
+  }
+
+  .cns-lift-card:hover {
+    transform: translateY(-2px);
+  }
+
+  .cns-crest-shadow {
+    filter: drop-shadow(0 8px 18px rgba(15, 23, 42, 0.14));
+  }
+
+  .cns-crest-shield {
+    clip-path: polygon(0 0, 100% 0, 100% 78%, 50% 100%, 0 78%);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
@@ -62,6 +82,9 @@
     *, *::before, *::after {
       animation-duration: 0.01ms !important;
       transition-duration: 0.01ms !important;
+    }
+    .cns-lift-card:hover {
+      transform: none;
     }
   }
 }
