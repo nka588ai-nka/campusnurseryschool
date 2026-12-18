@@ -260,298 +260,81 @@ export const HomeSummaryPage: React.FC = () => {
   return (
     <div className="cns-theme-transition bg-[#ffffff]">
       {/* =====================================================================
-          HERO STAGE: Merged EuroKids Preschool Showcase + JECRC Slider & Ticker
+          HERO STAGE: Full-Bleed Edge-to-Edge Hero Banner (JECRC Style) + Flush Ticker + Details Below
          ===================================================================== */}
       <section className="relative overflow-hidden cns-theme-transition bg-gradient-to-br from-[#ffffff] via-[var(--cns-surface-tint)] to-[var(--cns-nav-bg)]/20">
-        {/* Theme-aware playful preschool accent curve backdrop */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 1440 520"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-0 w-full h-full opacity-55"
-        >
-          <path
-            d="M820,-40 C980,80 960,260 1120,380 C1230,460 1350,500 1480,520 L1480,-40 Z"
-            fill="var(--cns-nav-bg)"
-            fillOpacity="0.28"
-          />
-          <circle cx="775" cy="92" r="24" fill="var(--cns-nav-bg)" fillOpacity="0.45" />
-          <circle cx="885" cy="435" r="14" fill="var(--cns-accent)" fillOpacity="0.25" />
-        </svg>
+        {/* TOP FULL-BLEED EDGE-TO-EDGE HERO CAROUSEL */}
+        <div className="relative w-full h-[280px] sm:h-[440px] lg:h-[580px] xl:h-[630px] overflow-hidden bg-[#141915]">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={`${activeSlide.src}-${safeSlideIdx}`}
+              initial={{ opacity: 0.35 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0.35 }}
+              transition={{ duration: 0.35 }}
+              className="absolute inset-0 w-full h-full"
+            >
+              <SafeImage
+                src={activeSlide.src}
+                alt={activeSlide.alt}
+                className={`block w-full h-full object-cover ${getHeroObjectPositionClass(
+                  activeSlide.src
+                )}`}
+              />
+            </motion.div>
+          </AnimatePresence>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 lg:pt-12 pb-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
-            {/* LEFT ZONE: EuroKids-style Headline + 3 Verified Preschool Pillars */}
-            <div className="lg:col-span-4 space-y-5">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--cns-accent-deep)] mb-2">
-                  University of Rajasthan Campus · Est. 1964
-                </p>
-                <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#141915] leading-[1.15] text-balance">
-                  Give Your Child the{' '}
-                  <span className="text-[var(--cns-primary)]">Right Start</span> at Campus Nursery
-                  School
-                </h1>
-              </div>
+          <div className="absolute inset-0 z-[1] bg-gradient-to-t from-black/75 via-black/10 to-transparent pointer-events-none" />
 
-              <div className="space-y-3.5">
-                <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-full cns-theme-transition bg-[var(--cns-nav-bg)] text-[var(--cns-nav-ink)] flex items-center justify-center shrink-0 shadow-xs">
-                    <GraduationCap className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-bold text-[#141915]">
-                      Play-Way &amp; NEP 2020 Curriculum
-                    </p>
-                    <p className="text-xs text-[#363d38]">
-                      Four-tier progression · No exams · Regular joyful assessment
-                    </p>
-                  </div>
-                </div>
+          <button
+            type="button"
+            onClick={() =>
+              setHeroSlideIdx((prev) => (prev - 1 + slides.length) % slides.length)
+            }
+            aria-label="Previous campus slide"
+            className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 hover:bg-white text-[#363d38] border border-black/10 flex items-center justify-center shadow-md transition-transform hover:scale-105"
+          >
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setHeroSlideIdx((prev) => (prev + 1) % slides.length)}
+            aria-label="Next campus slide"
+            className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/95 hover:bg-white text-[#363d38] border border-black/10 flex items-center justify-center shadow-md transition-transform hover:scale-105"
+          >
+            <ChevronRight className="w-5 h-5" />
+          </button>
 
-                <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-full cns-theme-transition bg-[var(--cns-nav-bg)] text-[var(--cns-nav-ink)] flex items-center justify-center shrink-0 shadow-xs">
-                    <Users className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-bold text-[#141915]">
-                      60+ Years Cooperative Care (Since 1964)
-                    </p>
-                    <p className="text-xs text-[#363d38]">
-                      Faculty, parents &amp; M.Sc. Human Development guidance
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-full cns-theme-transition bg-[var(--cns-nav-bg)] text-[var(--cns-nav-ink)] flex items-center justify-center shrink-0 shadow-xs">
-                    <Trees className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-bold text-[#141915]">
-                      6,000 sq. ft. Open Campus Grounds
-                    </p>
-                    <p className="text-xs text-[#363d38]">
-                      Near Gandhi Bhawan · Jungle gym, sandpit &amp; splash pool
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* CENTER ZONE: Campus Showcase Slider with JECRC Chevrons + EuroKids Circular Badge */}
-            <div className="lg:col-span-4 relative">
-              <div className="relative w-full h-[310px] sm:h-[360px] lg:h-[372px] rounded-2xl overflow-hidden border-2 border-[var(--cns-primary)]/30 bg-[#141915] shadow-lg">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={`${activeSlide.src}-${safeSlideIdx}`}
-                    initial={{ opacity: 0.35 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0.35 }}
-                    transition={{ duration: 0.35 }}
-                    className="absolute inset-0 w-full h-full"
-                  >
-                    <SafeImage
-                      src={activeSlide.src}
-                      alt={activeSlide.alt}
-                      className={`block w-full h-full object-cover ${getHeroObjectPositionClass(
-                        activeSlide.src
-                      )}`}
-                    />
-                  </motion.div>
-                </AnimatePresence>
-
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent pointer-events-none" />
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    setHeroSlideIdx((prev) => (prev - 1 + slides.length) % slides.length)
-                  }
-                  aria-label="Previous campus slide"
-                  className="absolute left-2.5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-[#141915] flex items-center justify-center shadow transition-transform hover:scale-105"
-                >
-                  <ChevronLeft className="w-5 h-5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setHeroSlideIdx((prev) => (prev + 1) % slides.length)}
-                  aria-label="Next campus slide"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-[#141915] flex items-center justify-center shadow transition-transform hover:scale-105"
-                >
-                  <ChevronRight className="w-5 h-5" />
-                </button>
-
-                <div className="absolute bottom-0 inset-x-0 z-10 p-4 text-white">
-                  <div className="flex items-center justify-between gap-2 mb-1.5">
-                    <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-black/50 backdrop-blur-xs text-[11px] font-semibold font-mono-tabular text-white/95 shrink-0">
-                      Campus Moments ({safeSlideIdx + 1} / {slides.length})
-                    </span>
-                    <div className="flex items-center gap-1 shrink-0" role="tablist" aria-label="Hero slide dots">
-                      {slides.map((s, idx) => (
-                        <button
-                          key={`${s.src}-${idx}`}
-                          type="button"
-                          role="tab"
-                          aria-selected={idx === safeSlideIdx}
-                          aria-label={`Slide ${idx + 1} of ${slides.length}`}
-                          onClick={() => setHeroSlideIdx(idx)}
-                          className={`h-1.5 rounded-full transition-all ${
-                            idx === safeSlideIdx ? 'w-4 bg-[var(--cns-nav-bg)]' : 'w-1.5 bg-white/60 hover:bg-white/85'
-                          }`}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                  <p className="font-display text-sm sm:text-base font-bold leading-snug line-clamp-2">
-                    {activeSlide.caption || activeSlide.alt}
-                  </p>
-                </div>
-              </div>
-
-              {/* Tilted circular green Admissions badge inspired by EuroKids */}
-              <div
-                aria-hidden="true"
-                className="hidden sm:flex flex-col items-center justify-center text-center w-24 h-24 rounded-full bg-[var(--cns-green)] text-white shadow-lg border-2 border-white -rotate-6 absolute -top-3 -left-3 pointer-events-none px-2"
-              >
-                <span className="text-[10px] font-semibold uppercase tracking-wide leading-tight">
-                  Admissions Open
+          <div className="absolute bottom-0 inset-x-0 z-10">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 text-white">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-black/55 backdrop-blur-xs text-xs font-semibold font-mono-tabular text-white/95 shrink-0">
+                  Campus Moments ({safeSlideIdx + 1} / {slides.length})
                 </span>
-                <span className="font-display text-base font-bold leading-none mt-1 font-mono-tabular">
-                  2027-28
-                </span>
-              </div>
-            </div>
-
-            {/* RIGHT ZONE: EuroKids-Style Floating Theme-Colored Admissions & Portal Card */}
-            <div className="lg:col-span-4 rounded-2xl cns-theme-transition bg-[var(--cns-primary)] text-white shadow-xl border border-white/15 overflow-hidden">
-              <div className="bg-[var(--cns-primary-dark)] px-5 py-3.5 text-center border-b border-white/15">
-                <p className="font-display text-lg font-bold tracking-wide">
-                  Admissions Open 2027-28
-                </p>
-                <div className="mt-2.5 inline-flex items-center gap-1 p-1 rounded-lg bg-black/25">
-                  <button
-                    type="button"
-                    onClick={() => setHeroCardTab('eligibility')}
-                    className={`px-3 py-1 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
-                      heroCardTab === 'eligibility'
-                        ? 'bg-white text-[var(--cns-primary)]'
-                        : 'text-white/85 hover:text-white'
-                    }`}
-                  >
-                    Age Eligibility
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setHeroCardTab('portal')}
-                    className={`px-3 py-1 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
-                      heroCardTab === 'portal'
-                        ? 'bg-white text-[var(--cns-primary)]'
-                        : 'text-white/85 hover:text-white'
-                    }`}
-                  >
-                    Portal Logins
-                  </button>
-                </div>
-              </div>
-
-              {heroCardTab === 'eligibility' ? (
-                <div className="p-5 space-y-4">
-                  <div>
-                    <label
-                      htmlFor="hero-dob"
-                      className="block text-xs font-semibold text-white/90 mb-1.5"
-                    >
-                      Check Child&apos;s Class Eligibility (as on 31 March, 2027)
-                    </label>
-                    <input
-                      id="hero-dob"
-                      type="date"
-                      value={quickDob}
-                      onChange={(e) => setQuickDob(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-sm bg-white text-[#141915] rounded-lg font-mono-tabular focus:outline-2 focus:outline-[var(--cns-nav-bg)]"
-                    />
-                  </div>
-
-                  <div className="rounded-xl bg-black/20 border border-white/15 p-3.5">
-                    {quickAgeResult ? (
-                      <>
-                        <p className="text-[11px] font-mono-tabular text-white/80">
-                          Age on 31-03-2027: {quickAgeResult.years} yrs, {quickAgeResult.months} mos
-                        </p>
-                        {quickAgeResult.matched ? (
-                          <div className="mt-1">
-                            <p className="font-display text-lg font-bold text-[var(--cns-nav-bg)]">
-                              Eligible: {quickAgeResult.matched.alternateTitle ?? quickAgeResult.matched.title}
-                            </p>
-                            <p className="text-xs text-white/90 mt-0.5">
-                              {quickAgeResult.matched.summerTiming} (Summer) ·{' '}
-                              {quickAgeResult.matched.winterTiming} (Winter)
-                            </p>
-                          </div>
-                        ) : (
-                          <p className="text-xs font-semibold text-[var(--cns-nav-bg)] mt-1">
-                            Admissions cover ages 2+ to under 6 years across Play Group to Prep.
-                          </p>
-                        )}
-                      </>
-                    ) : (
-                      <p className="text-xs text-white/80">
-                        Select child&apos;s date of birth to match a class.
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="flex flex-col gap-2">
+                <div className="flex items-center gap-1.5 shrink-0" role="tablist" aria-label="Hero slide dots">
+                  {slides.map((s, idx) => (
                     <button
+                      key={`${s.src}-${idx}`}
                       type="button"
-                      onClick={() => navigateTo('admission')}
-                      className="w-full py-2.5 px-4 rounded-lg cns-theme-transition bg-[var(--cns-accent)] hover:brightness-110 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition"
-                    >
-                      Apply Online (/cns/) &amp; Policy
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
-                    <p className="text-[11px] text-center text-white/80">
-                      Notice dated 01-12-2026 · Fee refund &amp; concession rules included
-                    </p>
-                  </div>
+                      role="tab"
+                      aria-selected={idx === safeSlideIdx}
+                      aria-label={`Slide ${idx + 1} of ${slides.length}`}
+                      onClick={() => setHeroSlideIdx(idx)}
+                      className={`h-2 rounded-full transition-all ${
+                        idx === safeSlideIdx ? 'w-5 bg-[var(--cns-nav-bg)]' : 'w-2 bg-white/60 hover:bg-white/90'
+                      }`}
+                    />
+                  ))}
                 </div>
-              ) : (
-                <div className="p-5 space-y-3">
-                  <p className="text-xs text-white/90 leading-relaxed">
-                    Direct portal access for Admissions, Exam users, and Photo &amp; Birthday
-                    administration:
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => navigateTo('portal-login')}
-                    className="w-full py-2.5 px-4 rounded-lg bg-white text-[var(--cns-primary)] font-bold text-sm flex items-center justify-center gap-2 hover:bg-white/90 transition"
-                  >
-                    <Lock className="w-4 h-4" />
-                    Student / Parent / Exam Login
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => navigateTo('admission')}
-                    className="w-full py-2.5 px-4 rounded-lg bg-[var(--cns-nav-bg)] text-[var(--cns-nav-ink)] font-bold text-sm flex items-center justify-center gap-2 hover:brightness-95 transition"
-                  >
-                    Session 2027-28 Online Form (/cns/)
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => navigateTo('admin-media')}
-                    className="w-full py-2 px-4 rounded-lg bg-black/25 hover:bg-black/35 text-white/90 text-xs font-semibold transition"
-                  >
-                    Admin Media &amp; Birthday Manager (/admin/media)
-                  </button>
-                </div>
-              )}
+              </div>
+              <p className="font-display text-base sm:text-xl font-bold leading-snug line-clamp-2 drop-shadow-xs">
+                {activeSlide.caption || activeSlide.alt}
+              </p>
             </div>
           </div>
         </div>
 
-        {/* JECRC Bottom Hero Full-Width Accent Announcement Bar */}
+        {/* FLUSH JECRC-STYLE FULL-WIDTH ANNOUNCEMENT STRIP */}
         <div className="cns-theme-transition bg-[var(--cns-frame)] text-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-semibold">
             <p className="text-center sm:text-left">
@@ -560,6 +343,208 @@ export const HomeSummaryPage: React.FC = () => {
             </p>
             <div className="flex items-center gap-4 shrink-0 font-mono-tabular">
               <span>Contact Us: +91 0141 2711084, 9413011084</span>
+            </div>
+          </div>
+        </div>
+
+        {/* BELOW HERO BANNER: Welcome Details (Left) + Admissions & Eligibility Card (Right) */}
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
+            {/* LEFT ZONE: EuroKids-style Headline + 3 Verified Preschool Pillars */}
+            <div className="lg:col-span-7 space-y-5">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--cns-accent-deep)] mb-2">
+                  University of Rajasthan Campus · Est. 1964
+                </p>
+                <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-bold text-[#141915] leading-[1.15] text-balance">
+                  Give Your Child the{' '}
+                  <span className="text-[var(--cns-primary)]">Right Start</span> at Campus Nursery
+                  School
+                </h1>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4">
+                <div className="flex items-start gap-3.5 rounded-xl bg-[#ffffff] border border-[var(--cns-border)] p-3.5 shadow-xs">
+                  <div className="w-10 h-10 rounded-full cns-theme-transition bg-[var(--cns-nav-bg)] text-[var(--cns-nav-ink)] flex items-center justify-center shrink-0 shadow-xs">
+                    <GraduationCap className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-bold text-[#141915]">
+                      Play-Way &amp; NEP 2020 Curriculum
+                    </p>
+                    <p className="text-xs text-[#363d38] mt-0.5">
+                      Four-tier progression · No exams · Regular joyful assessment
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3.5 rounded-xl bg-[#ffffff] border border-[var(--cns-border)] p-3.5 shadow-xs">
+                  <div className="w-10 h-10 rounded-full cns-theme-transition bg-[var(--cns-nav-bg)] text-[var(--cns-nav-ink)] flex items-center justify-center shrink-0 shadow-xs">
+                    <Users className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-bold text-[#141915]">
+                      60+ Years Cooperative Care (Since 1964)
+                    </p>
+                    <p className="text-xs text-[#363d38] mt-0.5">
+                      Faculty, parents &amp; M.Sc. Human Development guidance
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3.5 rounded-xl bg-[#ffffff] border border-[var(--cns-border)] p-3.5 shadow-xs">
+                  <div className="w-10 h-10 rounded-full cns-theme-transition bg-[var(--cns-nav-bg)] text-[var(--cns-nav-ink)] flex items-center justify-center shrink-0 shadow-xs">
+                    <Trees className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-bold text-[#141915]">
+                      6,000 sq. ft. Open Campus Grounds
+                    </p>
+                    <p className="text-xs text-[#363d38] mt-0.5">
+                      Near Gandhi Bhawan · Jungle gym, sandpit &amp; splash pool
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* RIGHT ZONE: EuroKids-Style Floating Theme-Colored Admissions & Portal Card */}
+            <div className="lg:col-span-5 relative">
+              <div
+                aria-hidden="true"
+                className="hidden sm:flex flex-col items-center justify-center text-center w-20 h-20 rounded-full bg-[var(--cns-green)] text-white shadow-lg border-2 border-white -rotate-6 absolute -top-4 -left-4 z-10 pointer-events-none px-1.5"
+              >
+                <span className="text-[9px] font-semibold uppercase tracking-wide leading-tight">
+                  Admissions Open
+                </span>
+                <span className="font-display text-sm font-bold leading-none mt-0.5 font-mono-tabular">
+                  2027-28
+                </span>
+              </div>
+              <div className="rounded-2xl cns-theme-transition bg-[var(--cns-primary)] text-white shadow-xl border border-white/15 overflow-hidden">
+                <div className="bg-[var(--cns-primary-dark)] px-5 py-3.5 text-center border-b border-white/15">
+                  <p className="font-display text-lg font-bold tracking-wide">
+                    Admissions Open 2027-28
+                  </p>
+                  <div className="mt-2.5 inline-flex items-center gap-1 p-1 rounded-lg bg-black/25">
+                    <button
+                      type="button"
+                      onClick={() => setHeroCardTab('eligibility')}
+                      className={`px-3 py-1 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
+                        heroCardTab === 'eligibility'
+                          ? 'bg-white text-[var(--cns-primary)]'
+                          : 'text-white/85 hover:text-white'
+                      }`}
+                    >
+                      Age Eligibility
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setHeroCardTab('portal')}
+                      className={`px-3 py-1 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
+                        heroCardTab === 'portal'
+                          ? 'bg-white text-[var(--cns-primary)]'
+                          : 'text-white/85 hover:text-white'
+                      }`}
+                    >
+                      Portal Logins
+                    </button>
+                  </div>
+                </div>
+
+                {heroCardTab === 'eligibility' ? (
+                  <div className="p-5 space-y-4">
+                    <div>
+                      <label
+                        htmlFor="hero-dob"
+                        className="block text-xs font-semibold text-white/90 mb-1.5"
+                      >
+                        Check Child&apos;s Class Eligibility (as on 31 March, 2027)
+                      </label>
+                      <input
+                        id="hero-dob"
+                        type="date"
+                        value={quickDob}
+                        onChange={(e) => setQuickDob(e.target.value)}
+                        className="w-full px-3.5 py-2.5 text-sm bg-white text-[#141915] rounded-lg font-mono-tabular focus:outline-2 focus:outline-[var(--cns-nav-bg)]"
+                      />
+                    </div>
+
+                    <div className="rounded-xl bg-black/20 border border-white/15 p-3.5">
+                      {quickAgeResult ? (
+                        <>
+                          <p className="text-[11px] font-mono-tabular text-white/80">
+                            Age on 31-03-2027: {quickAgeResult.years} yrs, {quickAgeResult.months} mos
+                          </p>
+                          {quickAgeResult.matched ? (
+                            <div className="mt-1">
+                              <p className="font-display text-lg font-bold text-[var(--cns-nav-bg)]">
+                                Eligible: {quickAgeResult.matched.alternateTitle ?? quickAgeResult.matched.title}
+                              </p>
+                              <p className="text-xs text-white/90 mt-0.5">
+                                {quickAgeResult.matched.summerTiming} (Summer) ·{' '}
+                                {quickAgeResult.matched.winterTiming} (Winter)
+                              </p>
+                            </div>
+                          ) : (
+                            <p className="text-xs font-semibold text-[var(--cns-nav-bg)] mt-1">
+                              Admissions cover ages 2+ to under 6 years across Play Group to Prep.
+                            </p>
+                          )}
+                        </>
+                      ) : (
+                        <p className="text-xs text-white/80">
+                          Select child&apos;s date of birth to match a class.
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="flex flex-col gap-2">
+                      <button
+                        type="button"
+                        onClick={() => navigateTo('admission')}
+                        className="w-full py-2.5 px-4 rounded-lg cns-theme-transition bg-[var(--cns-accent)] hover:brightness-110 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition"
+                      >
+                        Apply Online (/cns/) &amp; Policy
+                        <ArrowRight className="w-4 h-4" />
+                      </button>
+                      <p className="text-[11px] text-center text-white/80">
+                        Notice dated 01-12-2026 · Fee refund &amp; concession rules included
+                      </p>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="p-5 space-y-3">
+                    <p className="text-xs text-white/90 leading-relaxed">
+                      Direct portal access for Admissions, Exam users, and Photo &amp; Birthday
+                      administration:
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => navigateTo('portal-login')}
+                      className="w-full py-2.5 px-4 rounded-lg bg-white text-[var(--cns-primary)] font-bold text-sm flex items-center justify-center gap-2 hover:bg-white/90 transition"
+                    >
+                      <Lock className="w-4 h-4" />
+                      Student / Parent / Exam Login
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => navigateTo('admission')}
+                      className="w-full py-2.5 px-4 rounded-lg bg-[var(--cns-nav-bg)] text-[var(--cns-nav-ink)] font-bold text-sm flex items-center justify-center gap-2 hover:brightness-95 transition"
+                    >
+                      Session 2027-28 Online Form (/cns/)
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => navigateTo('admin-media')}
+                      className="w-full py-2 px-4 rounded-lg bg-black/25 hover:bg-black/35 text-white/90 text-xs font-semibold transition"
+                    >
+                      Admin Media &amp; Birthday Manager (/admin/media)
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         </div>
